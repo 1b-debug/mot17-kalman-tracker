@@ -1,0 +1,9 @@
+{
+  "development_sequences": ["MOT17-05-FRCNN", "MOT17-09-FRCNN"],
+  "evaluation_sequences": ["MOT17-04-FRCNN", "MOT17-10-FRCNN", "MOT17-13-FRCNN"],
+  "minimum_detection_score": 0.5,
+  "association_iou": 0.3,
+  "max_missing_frames": 12,
+  "dropout_probabilities": [0.10, 0.25, 0.45],
+  "seeds": [2026, 2027, 2028]
+}

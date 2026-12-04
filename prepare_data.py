@@ -24,19 +24,20 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('data'))
     parser.add_argument('--labels-only', action='store_true')
+    parser.add_argument('--sequences', nargs='+', default=SEQUENCES)
     args = parser.parse_args()
     args.data.mkdir(parents=True, exist_ok=True)
     labels = args.data / 'MOT17Labels.zip'
     download(f'{SOURCE}/data/{labels.name}', labels)
     with ZipFile(labels) as archive:
-        for sequence in SEQUENCES:
+        for sequence in args.sequences:
             for item in ('seqinfo.ini', 'det/det.txt', 'gt/gt.txt'):
                 member = f'train/{sequence}/{item}'
                 target = args.data / member
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(archive.read(member))
     if not args.labels_only:
-        for sequence in SEQUENCES:
+        for sequence in args.sequences:
             name = f'{sequence}-raw.mp4'
             download(f'{SOURCE}/sequenceVideos/{name}', args.data / name)
 

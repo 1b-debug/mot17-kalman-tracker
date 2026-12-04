@@ -1,0 +1,801 @@
+{
+  "protocol": {
+    "development_sequences": [
+      "MOT17-05-FRCNN",
+      "MOT17-09-FRCNN"
+    ],
+    "evaluation_sequences": [
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "minimum_detection_score": 0.5,
+    "association_iou": 0.3,
+    "max_missing_frames": 12,
+    "dropout_probabilities": [
+      0.1,
+      0.25,
+      0.45
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ]
+  },
+  "sources": {
+    "MOT17-04-FRCNN": {
+      "frames": 1050,
+      "eligible_boxes": 27824,
+      "detection_sha256": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+      "ground_truth_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948"
+    },
+    "MOT17-10-FRCNN": {
+      "frames": 654,
+      "eligible_boxes": 8821,
+      "detection_sha256": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+      "ground_truth_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0"
+    },
+    "MOT17-13-FRCNN": {
+      "frames": 750,
+      "eligible_boxes": 7339,
+      "detection_sha256": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+      "ground_truth_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013"
+    }
+  },
+  "trials": [
+    {
+      "trial": "p00-2026",
+      "dropout": 0,
+      "seed": 2026,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 27824,
+          "mask_sha256": "3092c99daa604ad5d82ea839ecfd126cb3eecff6f46c94c3613d681b8ce4bdad"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 8821,
+          "mask_sha256": "0de05bd71e3af1f57c5c906cce2a77b624d5d2d0ff607cff1d7f939a622a6995"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 7339,
+          "mask_sha256": "9f9401d768ae730ede3f1a8f4207294f3885590b1089b11f6392bfeb6683db0e"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5683030294763548,
+            "IDSW": 72
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.43257384769062457,
+            "IDSW": 364
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.42349841938883037,
+            "IDSW": 659
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.5188675915139963,
+            "IDSW": 1095
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5738136483297641,
+            "IDSW": 71
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.4516006278837464,
+            "IDSW": 326
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.5339304531085353,
+            "IDSW": 379
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.5444597409015497,
+            "IDSW": 776
+          }
+        }
+      }
+    },
+    {
+      "trial": "p10-2026",
+      "dropout": 0.1,
+      "seed": 2026,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 25147,
+          "mask_sha256": "377a6e69d280071493c95f09b9cee1b1679462c88bca5a812aba413f4917942f"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 7981,
+          "mask_sha256": "f9cabf05c5a4f8b28a79235ddfc2fa67e68c9198a07697454f0428999a611437"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 6566,
+          "mask_sha256": "69a748a87bd1b35b188d6bba237538e6f4f404690975772297d54f6491385a89"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5309129919259218,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.38840322023015755,
+            "IDSW": 371
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.3478881748777943,
+            "IDSW": 708
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.47402514227158776,
+            "IDSW": 1152
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5359098865112077,
+            "IDSW": 71
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.4299896280930508,
+            "IDSW": 322
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.48805404514747075,
+            "IDSW": 365
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.5083167121081813,
+            "IDSW": 758
+          }
+        }
+      }
+    },
+    {
+      "trial": "p10-2027",
+      "dropout": 0.1,
+      "seed": 2027,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 25016,
+          "mask_sha256": "c180aa06c0292fcae1c6e5c0eb580fa84cf51733a74c2981bf95f053ceff1b1a"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 7958,
+          "mask_sha256": "7645d1106a6161f48658be012dabcee9430a5e75dd19c5098d7b459767e78c5a"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 6593,
+          "mask_sha256": "b1b80332612deada05477c58728e219176123c71644af97f0a85af29ad01f13d"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5297020602666893,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.3979228486646884,
+            "IDSW": 362
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.3372820006581112,
+            "IDSW": 726
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.47315728247826844,
+            "IDSW": 1161
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5348774728149437,
+            "IDSW": 72
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.4142433234421365,
+            "IDSW": 332
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.495886804870023,
+            "IDSW": 370
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.5060225513634323,
+            "IDSW": 774
+          }
+        }
+      }
+    },
+    {
+      "trial": "p10-2028",
+      "dropout": 0.1,
+      "seed": 2028,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 24987,
+          "mask_sha256": "a1d83a6961e18aa2d0dd75fa521d700ae54cd1eefffc1cce75236f3cdf1f3f2b"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 7940,
+          "mask_sha256": "faae11064eb12609c9d7e13c4731214115e9ec2386d95d6355ea3d1e4c81dd21"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 6593,
+          "mask_sha256": "a79b24b5f1e18a8c6209292da3cbf7bf50fffdc54dadce38f4a195ce9a58c84c"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5290939435942407,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.38688914195177504,
+            "IDSW": 363
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.3453987057145991,
+            "IDSW": 703
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.47208452072242124,
+            "IDSW": 1139
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.5342423128058612,
+            "IDSW": 72
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.4204584839332574,
+            "IDSW": 310
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.49884830536360647,
+            "IDSW": 357
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.507270944627198,
+            "IDSW": 739
+          }
+        }
+      }
+    },
+    {
+      "trial": "p25-2026",
+      "dropout": 0.25,
+      "seed": 2026,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 20900,
+          "mask_sha256": "646225fd8591cceb4e27d484848159d0c1f2b66da228a60c0ee30049e9bd12a3"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 6640,
+          "mask_sha256": "8ee3d47e8bd1e36c56963fea3de39a72dff595683a9ef16a95b3b4d31b0e6f92"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 5527,
+          "mask_sha256": "79194bfe6ae7de5695573bca1644723db45525381828ef192a32821140325a15"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.46122808852757896,
+            "IDSW": 76
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.33705028403113824,
+            "IDSW": 353
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.2737651444547996,
+            "IDSW": 772
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.40711174912946063,
+            "IDSW": 1201
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.46840115366797674,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.3633494634967389,
+            "IDSW": 312
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.41810344827586204,
+            "IDSW": 347
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.4406529772932287,
+            "IDSW": 732
+          }
+        }
+      }
+    },
+    {
+      "trial": "p25-2027",
+      "dropout": 0.25,
+      "seed": 2027,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 20894,
+          "mask_sha256": "e6bdbd4ba9e0965f2f4b2ba93c970cf9eb9f18fd5b1f52515251a52fe3302583"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 6674,
+          "mask_sha256": "81207a26b2b3e673b4fbc4f661f149175e4aae8f527e56717646156d53901f64"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 5496,
+          "mask_sha256": "10a1fba00b088fea83f6f0676c39c1667100b9edfc1186a4ed4c9fdc55c13aa6"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.4650523168908819,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.325664460552579,
+            "IDSW": 367
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.2796288731983428,
+            "IDSW": 761
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.40847926267281104,
+            "IDSW": 1201
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.4721076233183856,
+            "IDSW": 72
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.3606471267990335,
+            "IDSW": 332
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.42667911536441616,
+            "IDSW": 335
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.44396798447732233,
+            "IDSW": 739
+          }
+        }
+      }
+    },
+    {
+      "trial": "p25-2028",
+      "dropout": 0.25,
+      "seed": 2028,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 20801,
+          "mask_sha256": "963d7433a1b4e0609ed243822f72895f91abd9cac9b73d555167f227d086396b"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 6670,
+          "mask_sha256": "a731fb8bd7983cff08cff3cd2d574deee01b31d09a179dd2c1be7c77b496c2c3"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 5528,
+          "mask_sha256": "9fab47f087a326db26b04b18defa85f8f029dca6e46b19957a1e5b082b1e5159"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.4641932442342518,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.3274792302029656,
+            "IDSW": 379
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.2634981652979207,
+            "IDSW": 806
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.40549881557997747,
+            "IDSW": 1258
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.47161650478171724,
+            "IDSW": 72
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.35755599957934586,
+            "IDSW": 318
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.43590191624439395,
+            "IDSW": 358
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.4446040930449303,
+            "IDSW": 748
+          }
+        }
+      }
+    },
+    {
+      "trial": "p45-2026",
+      "dropout": 0.45,
+      "seed": 2026,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 15316,
+          "mask_sha256": "d0529af1200b1cba0116f0a9bc1bcb01a9c9f2cad04f6bbff59187bedba576e3"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 4881,
+          "mask_sha256": "22872e11b3768d3d7599067758e6640994fbbbed337dd7c2cea1b9221392d461"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 4093,
+          "mask_sha256": "531923e86a52604ff2d58b9ca509a895d9abb71ffac6b6f0e52533ac92b9d784"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.3647291342664593,
+            "IDSW": 76
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.25467518269175443,
+            "IDSW": 374
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.19764855417858276,
+            "IDSW": 799
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.31684274899306214,
+            "IDSW": 1249
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.3702695697252462,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.2849415961792969,
+            "IDSW": 314
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.31839847473784555,
+            "IDSW": 363
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.34602813099681573,
+            "IDSW": 750
+          }
+        }
+      }
+    },
+    {
+      "trial": "p45-2027",
+      "dropout": 0.45,
+      "seed": 2027,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 15373,
+          "mask_sha256": "27dba544dd7f5899bc184eee41d2977e27d7d9fb885a247f1d449b3b953e283f"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 4882,
+          "mask_sha256": "43c76d1fb9857d15d459174dc54dff848c6d65f940443ed478c1d7185e117d48"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 4016,
+          "mask_sha256": "841cb79392a02f761e46de482bc5c596b67733fd0d69b2fc8238a56e9e7559a4"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.37042071197411003,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.24420277346222452,
+            "IDSW": 365
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.19480104745481255,
+            "IDSW": 791
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.31829684929773505,
+            "IDSW": 1229
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.37588996763754046,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.2775763852925945,
+            "IDSW": 330
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.33531327840582487,
+            "IDSW": 332
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.3511746594120376,
+            "IDSW": 735
+          }
+        }
+      }
+    },
+    {
+      "trial": "p45-2028",
+      "dropout": 0.45,
+      "seed": 2028,
+      "inputs": {
+        "MOT17-04-FRCNN": {
+          "retained_boxes": 15343,
+          "mask_sha256": "a136b905a18e5d7a9b401d8a51ea4f77943b18f1c6a1da0178440cf4b43fe644"
+        },
+        "MOT17-10-FRCNN": {
+          "retained_boxes": 4942,
+          "mask_sha256": "900b264ed13f8bad68a955d5f31f95dcba0d93b21159ac2ee649f91b0b5544cd"
+        },
+        "MOT17-13-FRCNN": {
+          "retained_boxes": 4048,
+          "mask_sha256": "fa2b284f997fda14b20c4a47b6d82a176fa8824f734048d0f726ad626ccfaaaf"
+        }
+      },
+      "scores": {
+        "last_box": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.369611318860991,
+            "IDSW": 76
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.2485940548605532,
+            "IDSW": 380
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.18992989165073296,
+            "IDSW": 840
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.3176764430018232,
+            "IDSW": 1296
+          }
+        },
+        "kalman": {
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.37553623751477183,
+            "IDSW": 73
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.2706300929645358,
+            "IDSW": 320
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.3344805608667941,
+            "IDSW": 369
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.34948202636765063,
+            "IDSW": 762
+          }
+        }
+      }
+    }
+  ],
+  "examples": {
+    "identity_transfer": {
+      "sequence": "MOT17-10-FRCNN",
+      "trial": "p00-2026",
+      "target": 27,
+      "frames": [
+        6,
+        7
+      ],
+      "kalman": [
+        {
+          "id": 18,
+          "bbox": [
+            815.2,
+            435.7,
+            23.5,
+            65.7
+          ],
+          "gt_bbox": [
+            813.0,
+            431.0,
+            20.0,
+            68.0
+          ],
+          "gt_iou": 0.6339937317480746
+        },
+        {
+          "id": 15,
+          "bbox": [
+            814.5,
+            434.9,
+            22.7,
+            65.6
+          ],
+          "gt_bbox": [
+            811.0,
+            431.0,
+            20.0,
+            68.0
+          ],
+          "gt_iou": 0.5903810836910474
+        }
+      ],
+      "last_box": [
+        {
+          "id": 18,
+          "bbox": [
+            815.2,
+            435.7,
+            23.5,
+            65.7
+          ],
+          "gt_bbox": [
+            813.0,
+            431.0,
+            20.0,
+            68.0
+          ],
+          "gt_iou": 0.6339937317480746
+        },
+        {
+          "id": 18,
+          "bbox": [
+            814.5,
+            434.9,
+            22.7,
+            65.6
+          ],
+          "gt_bbox": [
+            811.0,
+            431.0,
+            20.0,
+            68.0
+          ],
+          "gt_iou": 0.5903810836910474
+        }
+      ],
+      "previous_owner": {
+        "frame": 3,
+        "target": 28,
+        "match": {
+          "id": 15,
+          "bbox": [
+            813.6,
+            429.9,
+            21.4,
+            63.3
+          ],
+          "gt_bbox": [
+            812.0,
+            433.0,
+            21.0,
+            57.0
+          ],
+          "gt_iou": 0.7648254969498264
+        }
+      }
+    },
+    "recovery": {
+      "sequence": "MOT17-10-FRCNN",
+      "trial": "p10-2026",
+      "target": 8,
+      "frames": [
+        26,
+        28
+      ],
+      "gap": [
+        {
+          "frame": 27,
+          "before_dropout_iou": 0.8802147945135671,
+          "after_dropout_iou": 0.17597683856102087
+        }
+      ],
+      "kalman": [
+        {
+          "id": 10,
+          "bbox": [
+            354.8,
+            457.7,
+            66.7,
+            178.8
+          ],
+          "gt_bbox": [
+            356.0,
+            455.0,
+            62.0,
+            179.0
+          ],
+          "gt_iou": 0.9038513696772444
+        },
+        {
+          "id": 10,
+          "bbox": [
+            307.3,
+            461.1,
+            66.0,
+            178.7
+          ],
+          "gt_bbox": [
+            313.0,
+            458.0,
+            62.0,
+            180.0
+          ],
+          "gt_iou": 0.8681498445934898
+        }
+      ],
+      "last_box": [
+        {
+          "id": 10,
+          "bbox": [
+            354.8,
+            457.7,
+            66.7,
+            178.8
+          ],
+          "gt_bbox": [
+            356.0,
+            455.0,
+            62.0,
+            179.0
+          ],
+          "gt_iou": 0.9038513696772444
+        },
+        {
+          "id": 39,
+          "bbox": [
+            307.3,
+            461.1,
+            66.0,
+            178.7
+          ],
+          "gt_bbox": [
+            313.0,
+            458.0,
+            62.0,
+            180.0
+          ],
+          "gt_iou": 0.8681498445934898
+        }
+      ]
+    }
+  }
+}
