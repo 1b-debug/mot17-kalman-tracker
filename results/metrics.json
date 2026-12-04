@@ -1,0 +1,107 @@
+{
+  "score_threshold": 0.5,
+  "association_iou": 0.3,
+  "max_missing_frames": 12,
+  "sequences": {
+    "MOT17-05-FRCNN": {
+      "frames": 837,
+      "fps": 14,
+      "detections_sha256": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+      "detections_used": 3555,
+      "switch_case": {
+        "gt_id": 117,
+        "before": {
+          "frame": 50,
+          "kalman_id": 10,
+          "last_box_id": 19,
+          "visibility": 1.0,
+          "overlap_with_other_gt": 0.0,
+          "bbox": [
+            533.0,
+            204.0,
+            22.0,
+            46.0
+          ]
+        },
+        "after": {
+          "frame": 63,
+          "kalman_id": 12,
+          "last_box_id": 20,
+          "visibility": 0.0,
+          "overlap_with_other_gt": 0.007521430546594156,
+          "bbox": [
+            563.0,
+            196.0,
+            24.0,
+            51.0
+          ]
+        }
+      }
+    },
+    "MOT17-09-FRCNN": {
+      "frames": 525,
+      "fps": 30,
+      "detections_sha256": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+      "detections_used": 2944,
+      "switch_case": {
+        "gt_id": 12,
+        "before": {
+          "frame": 215,
+          "kalman_id": 6,
+          "last_box_id": 6,
+          "visibility": 0.0,
+          "overlap_with_other_gt": 0.577575297393065,
+          "bbox": [
+            4.0,
+            264.0,
+            318.0,
+            759.0
+          ]
+        },
+        "after": {
+          "frame": 219,
+          "kalman_id": 21,
+          "last_box_id": 6,
+          "visibility": 0.66667,
+          "overlap_with_other_gt": 0.4389259698458411,
+          "bbox": [
+            117.0,
+            276.0,
+            353.0,
+            731.0
+          ]
+        }
+      }
+    }
+  },
+  "scores": {
+    "last_box": {
+      "MOT17-05-FRCNN": {
+        "IDF1": 0.5466704882010127,
+        "IDSW": 76
+      },
+      "MOT17-09-FRCNN": {
+        "IDF1": 0.5163865038094086,
+        "IDSW": 31
+      },
+      "COMBINED_SEQ": {
+        "IDF1": 0.5333048676345005,
+        "IDSW": 107
+      }
+    },
+    "kalman": {
+      "MOT17-05-FRCNN": {
+        "IDF1": 0.5701729244291583,
+        "IDSW": 47
+      },
+      "MOT17-09-FRCNN": {
+        "IDF1": 0.5657274156488088,
+        "IDSW": 31
+      },
+      "COMBINED_SEQ": {
+        "IDF1": 0.5682109308283518,
+        "IDSW": 78
+      }
+    }
+  }
+}
