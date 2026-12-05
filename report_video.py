@@ -56,18 +56,6 @@ def track_geometry(history, raster, panel):
     return ''.join(pieces)
 
 
-def animate_frame(index, count, seconds):
-    fraction = index / count
-    next_fraction = (index + 1) / count
-    if not index:
-        values, times = 'visible;hidden;hidden', f'0;{next_fraction:.6f};1'
-    else:
-        values = 'hidden;visible;visible' if index == count - 1 else 'hidden;visible;hidden;hidden'
-        times = f'0;{fraction:.6f};1' if index == count - 1 else f'0;{fraction:.6f};{next_fraction:.6f};1'
-    return (f'<animate attributeName="visibility" calcMode="discrete" values="{values}" keyTimes="{times}" '
-            f'dur="{seconds:.4f}s" repeatCount="indefinite"/>')
-
-
 def write_demo(report, directory):
     sequence = report['cases']['wrong_association']['sequence']
     center = report['cases']['wrong_association']['after']['frame']
@@ -88,6 +76,9 @@ def write_demo(report, directory):
     layout = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
               'font-family="system-ui,sans-serif"><title>Offline pedestrian perception playback</title>'
               '<desc>Real detection and trajectory boxes in annotation coordinates, without the source video pixels.</desc>',
+              f'<style> .frame {{ animation: playback {duration:.6f}s steps(1,end) infinite; }} '
+              f'@keyframes playback {{ 0% {{ opacity:1; }} {100/len(selected):.6f}%, 100% {{ opacity:0; }} }} '
+              '@media (prefers-reduced-motion: reduce) { .frame { animation: none; } } </style>',
               f'<rect width="{width}" height="{height}" fill="#f2f6f8"/>',
               text_svg(20, 33, 'Offline pedestrian perception', 23, weight='700'),
               text_svg(20, 56, f'{sequence} · 640 input · Kalman association in both panels', 13, '#4a5e6b')]
@@ -96,8 +87,8 @@ def write_demo(report, directory):
         layout.extend([text_svg(x, 82, label, 15, weight='700'),
                        f'<rect x="{x}" y="94" width="{panel[0]}" height="{panel[1]}" fill="#fff" stroke="#ced9e0"/>'])
     for offset, frame in enumerate(selected):
-        visible = 'visible' if offset == 0 else 'hidden'
-        layout.extend([f'<g visibility="{visible}">', animate_frame(offset, len(selected), duration),
+        delay = duration * offset / len(selected)
+        layout.extend([f'<g class="frame" opacity="{int(offset == 0)}" style="animation-delay:{delay:.6f}s">',
                        text_svg(20, panel[1] + 116, f'Frame {frame + 1} · up to 24 observations per panel', 13)])
         for col, name in enumerate(MODELS):
             layout.append(f'<g transform="translate({20 + col * 482} 94)">' +
