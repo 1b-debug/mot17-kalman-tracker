@@ -1,0 +1,62 @@
+{
+  "python": "3.11.7",
+  "clean_virtual_environment": true,
+  "quick_run": {
+    "source": "MOT17-11-FRCNN-raw.mp4",
+    "source_sha256": "315f28aedefb503d4b7405a36475481eefd7d3072ab9c27286716ed224736ec5",
+    "decoded_size": [
+      960,
+      540
+    ],
+    "reference_size": [
+      1920,
+      1080
+    ],
+    "frame_count": 120,
+    "fps": 30.0,
+    "origin": "onnx",
+    "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+    "imgsz": 640,
+    "device": "cpu",
+    "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+    "warmup": 12,
+    "provider": "CPUExecutionProvider",
+    "onnxruntime": "1.24.4",
+    "opencv": "5.1.0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "ort_intra_threads": 4,
+    "confidence_floor": 0.001,
+    "nms_iou": 0.7,
+    "maximum_detections": 300,
+    "cache_build_wall_seconds": 11.0077007000001,
+    "association": "kalman_two_stage",
+    "threshold": 0.32,
+    "association_gate": 0.3,
+    "max_age_frames": 12,
+    "detections_cached": 31504,
+    "tracks_emitted": 682,
+    "detection_cache_sha256": "112a07aee49b8e03877753c49cd091d76171bc14a36a42ae245c65fb54b76967",
+    "pipeline_wall_seconds_without_video_render": 11.385577699999999,
+    "median_association_ms": 0.951149999991685,
+    "replay_seconds": 7.4990600999999515,
+    "low_threshold": 0.2
+  },
+  "stage_counts": {
+    "birth": 26,
+    "high": 570,
+    "low": 86
+  },
+  "outputs": {
+    "detections.jsonl": "112a07aee49b8e03877753c49cd091d76171bc14a36a42ae245c65fb54b76967",
+    "matches.jsonl": "1f4853f7dc0cf52f9571b04c1ccff9c296e58a884f40300e067a020e58c6dd3d",
+    "replay.mp4": "a79869c5eba4488b5f25c0adb8a1fbafca87bf7eb900cbcd5b8c9be98a63c891",
+    "run.json": "c42dbd6079c58b7414c72d14c46904766998023a5f72e38ade04a0d8b424c5c4",
+    "tracks.jsonl": "83f7857428da67aa66a67925be8bc84c1545fdd179fae23960894867297eab0b"
+  },
+  "validated_video": {
+    "frames": 120,
+    "seconds": 4.0,
+    "codec": "h264"
+  },
+  "cpu_unit_tests": 12
+}

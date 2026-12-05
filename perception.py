@@ -155,17 +155,29 @@ def cache_detections(source, reference, cache, project, weights, size, device, p
     return metadata, frames, timings
 
 
-def associate_frames(detections, motion, threshold, gate, max_age, *, trace=False):
+def associate_frames(detections, motion, threshold, gate, max_age, *, trace=False, low_threshold=None):
     tracker = Tracker(motion, gate=gate, max_age=max_age)
     history, timings = [], []
     for frame, boxes in enumerate(detections, 1):
         begin = perf_counter()
         selected = [box for box in boxes if box.score >= threshold]
+        low = ([] if low_threshold is None else
+               [box for box in boxes if low_threshold <= box.score < threshold])
+        primary = [np.asarray(box.bbox) for box in selected]
+        secondary = [np.asarray(box.bbox) for box in low]
         match_details = {} if trace else None
-        tracks = tracker.step(frame, [np.asarray(box.bbox) for box in selected], matches_out=match_details)
+        tracks = tracker.step(frame, primary, secondary=secondary, matches_out=match_details)
         timings.append((perf_counter() - begin) * 1_000)
+        # A low-score box can be rejected and two distinct detections can have identical geometry.
+        if low:
+            indices = {id(box): index for index, box in enumerate(primary + secondary)}
+            selected.extend(low)
+            emitted = [indices[id(box)] for _, box in tracks]
+        else:
+            emitted = range(len(selected))
         observations = []
-        for i, ((track_id, bbox), det) in enumerate(zip(tracks, selected, strict=True)):
+        for i, (track_id, bbox) in zip(emitted, tracks, strict=True):
+            det = selected[i]
             if not np.array_equal(bbox, det.bbox):
                 raise AssertionError('The tracker must emit the original observation geometry')
             entry = {'track_id': track_id, 'bbox': det.bbox, 'score': det.score}
@@ -174,6 +186,24 @@ def associate_frames(detections, motion, threshold, gate, max_age, *, trace=Fals
             observations.append(entry)
         history.append(observations)
     return history, timings
+
+
+def observation_event(item, frame, high_threshold, two_stage):
+    match = item['match']
+    band = 'high' if item['score'] >= high_threshold else 'low'
+    if match is None:
+        stage, state = 'birth', 'created'
+    else:
+        stage = band if two_stage else 'single'
+        state = 'continued' if match['previous_observation_frame'] == frame - 1 else 'reacquired'
+    return {**item, 'stage': stage, 'band': band, 'state': state,
+            'association_iou': match['association_iou'] if match else None}
+
+
+def write_match_log(path, history, high_threshold, two_stage):
+    rows = [[observation_event(item, frame, high_threshold, two_stage) for item in items]
+            for frame, items in enumerate(history, 1)]
+    write_tracks(path, rows)
 
 
 def write_tracks(path, tracks):
@@ -213,8 +243,9 @@ def main():
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--imgsz', type=int, default=640)
     parser.add_argument('--device', choices=('cpu', 'dml'), default='cpu')
-    parser.add_argument('--association', choices=('last_box', 'kalman'), default='kalman')
+    parser.add_argument('--association', choices=('last_box', 'kalman', 'kalman_two_stage'), default='kalman')
     parser.add_argument('--threshold', type=float, default=0.25)
+    parser.add_argument('--low-threshold', type=float, help='Secondary score floor for kalman_two_stage')
     parser.add_argument('--gate', type=float, default=0.30)
     parser.add_argument('--max-age', type=int, default=12)
     parser.add_argument('--reference-size', type=int, nargs=2, metavar=('WIDTH', 'HEIGHT'))
@@ -225,6 +256,11 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.gate <= 1 or not 0 <= args.threshold <= 1 or args.max_age < 0:
         parser.error('IoU and threshold must be in [0,1] and maximum age nonnegative')
+    two_stage = args.association == 'kalman_two_stage'
+    if two_stage and (args.low_threshold is None or not 0 <= args.low_threshold < args.threshold):
+        parser.error('Two-stage association needs 0 <= --low-threshold < --threshold')
+    if not two_stage and args.low_threshold is not None:
+        parser.error('--low-threshold requires --association kalman_two_stage')
     if args.imgsz < 32 or args.imgsz % 32:
         parser.error('Input size must be a positive multiple of 32')
     source = FrameSource(args.source, args.fps, args.limit)
@@ -238,9 +274,14 @@ def main():
                                                     args.imgsz, args.device, args.public_detections)
     if args.cache_only:
         return
-    histories, association_ms = associate_frames(detections, args.association == 'kalman', args.threshold,
-                                                  args.gate, args.max_age, trace=True)
+    if two_stage and args.low_threshold < metadata.get('confidence_floor', 0):
+        parser.error('The cache does not retain boxes at the requested low threshold')
+    histories, association_ms = associate_frames(detections, args.association != 'last_box', args.threshold,
+                                                  args.gate, args.max_age, trace=True,
+                                                  low_threshold=args.low_threshold)
     write_tracks(args.output / 'tracks.jsonl', histories)
+    if two_stage:
+        write_match_log(args.output / 'matches.jsonl', histories, args.threshold, two_stage)
     wall = perf_counter() - begin
     replay_seconds = None
     if not args.no_replay:
@@ -252,6 +293,8 @@ def main():
                'detections_cached': sum(map(len, detections)), 'tracks_emitted': sum(map(len, histories)),
                'detection_cache_sha256': file_digest(cache), 'pipeline_wall_seconds_without_video_render': wall,
                'median_association_ms': float(np.median(association_ms)), 'replay_seconds': replay_seconds}
+    if two_stage:
+        summary['low_threshold'] = args.low_threshold
     (args.output / 'run.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(f"Wrote {source.frame_count} frames to {args.output}", flush=True)
 

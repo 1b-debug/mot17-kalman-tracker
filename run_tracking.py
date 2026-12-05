@@ -57,12 +57,12 @@ def save_predictions(runs, sequence, output):
                     stream.write(f'{frame},{identifier},{rectangle},1,-1,-1,-1\n')
 
 
-def metrics(gt, output, lengths, *, include_hota=False):
+def metrics(gt, output, lengths, *, include_hota=False, variants=VARIANTS, include_counts=False):
     configuration = trackeval.datasets.MotChallenge2DBox.get_default_dataset_config()
     configuration.update({
         'GT_FOLDER': str(gt), 'TRACKERS_FOLDER': str(output / 'tracks'),
         'SKIP_SPLIT_FOL': True, 'SEQ_INFO': lengths, 'BENCHMARK': 'MOT17',
-        'TRACKERS_TO_EVAL': list(VARIANTS), 'PRINT_CONFIG': False,
+        'TRACKERS_TO_EVAL': list(variants), 'PRINT_CONFIG': False,
     })
     dataset = trackeval.datasets.MotChallenge2DBox(configuration)
     settings = trackeval.Evaluator.get_default_eval_config()
@@ -86,6 +86,8 @@ def metrics(gt, output, lengths, *, include_hota=False):
             if include_hota:
                 summary[variant][sequence].update({key: float(np.mean(value['HOTA'][key]))
                                                    for key in ('HOTA', 'DetA', 'AssA', 'LocA')})
+            if include_counts:
+                summary[variant][sequence].update({key: int(value['CLEAR'][f'CLR_{key}']) for key in ('FP', 'FN')})
     return summary
 
 

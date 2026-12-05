@@ -117,21 +117,29 @@ class Tracker:
         self.tracks = []
         self.next_id = 1
 
-    def step(self, frame, detections, *, matches_out=None):
+    def step(self, frame, detections, *, secondary=(), matches_out=None):
+        """Match primary observations first. Secondary observations cannot start tracks."""
         self.tracks = [track for track in self.tracks if frame - track.last_frame <= self.max_age + 1]
         predictions = [track.kalman.predict() if track.kalman else track.box for track in self.tracks]
         matches = associate(predictions, detections, self.gate)
+        boxes = detections
+        if len(secondary):
+            claimed = {track_index for track_index, _ in matches}
+            remaining = [index for index in range(len(predictions)) if index not in claimed]
+            matches.extend((remaining[row], len(detections) + col)
+                           for row, col in associate([predictions[i] for i in remaining], secondary, self.gate))
+            boxes = [*detections, *secondary]
         assignments = {}
         for track_index, detection_index in matches:
             track = self.tracks[track_index]
             if matches_out is not None:
                 prediction = predictions[track_index]
                 matches_out[detection_index] = {
-                    'association_iou': float(iou_matrix([prediction], [detections[detection_index]])[0, 0]),
+                    'association_iou': float(iou_matrix([prediction], [boxes[detection_index]])[0, 0]),
                     'reference_bbox': [float(value) for value in prediction],
                     'previous_observation_frame': track.last_frame,
                 }
-            track.box = detections[detection_index]
+            track.box = boxes[detection_index]
             track.last_frame = frame
             if track.kalman:
                 track.kalman.update(track.box)
@@ -144,4 +152,4 @@ class Tracker:
             self.tracks.append(new)
             assignments[index] = new.identifier
         # Both variants emit only observed boxes. A prediction is used for association.
-        return [(assignments[index], box) for index, box in enumerate(detections)]
+        return [(assignments[index], box) for index, box in enumerate(boxes) if index in assignments]

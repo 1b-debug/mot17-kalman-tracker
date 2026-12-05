@@ -1,0 +1,609 @@
+{
+  "inputs": {
+    "protocol": {
+      "development": [
+        "MOT17-05-FRCNN",
+        "MOT17-09-FRCNN"
+      ],
+      "evaluation": [
+        "MOT17-02-FRCNN",
+        "MOT17-04-FRCNN",
+        "MOT17-10-FRCNN",
+        "MOT17-11-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "input_size": 640,
+      "high_threshold": 0.32,
+      "low_threshold_candidates": [
+        0.12,
+        0.2,
+        0.26,
+        0.28
+      ],
+      "association_iou": 0.3,
+      "max_age_frames": 12
+    },
+    "low_threshold": 0.2,
+    "execution": {
+      "trackeval": "1.3.0",
+      "numpy": "2.4.6",
+      "python": "3.11.7",
+      "association_clock": "perf_counter, score filtering through tracker output, no IO or trace",
+      "evaluation": "MOT17 pedestrian preprocessing, CLEAR/Identity IoU 0.50, default HOTA"
+    },
+    "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+    "development": {
+      "MOT17-05-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-05-FRCNN-raw.mp4",
+          "source_sha256": "29267a1a080b26ea195ba606b9c5331ad05e3db90a1eed8ed22455b0c34c00de",
+          "decoded_size": [
+            640,
+            480
+          ],
+          "reference_size": [
+            640,
+            480
+          ],
+          "frame_count": 837,
+          "fps": 14.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 59.93772379999973
+        },
+        "cache_sha256": "5a8f644fbff1271e345d3e0b2824f9865218cf2b13365f7c7b6ac9303346528e",
+        "detections": 174717,
+        "cache_location": "shared input cache",
+        "labels_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+        "seqinfo_sha256": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0"
+      },
+      "MOT17-09-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-09-FRCNN-raw.mp4",
+          "source_sha256": "44472faa5643b173fa9b0d4837d3018cd1f5c4a3f13ab4bc9f865cf552022f9d",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 525,
+          "fps": 30.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 46.957777600000554
+        },
+        "cache_sha256": "aa6e51c124ad03db74a7a001c3893ba2a31c6aed153ecc3a1fc869c54c60f467",
+        "detections": 114712,
+        "cache_location": "shared input cache",
+        "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+        "seqinfo_sha256": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9"
+      }
+    },
+    "evaluation": {
+      "MOT17-02-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-02-FRCNN-raw.mp4",
+          "source_sha256": "d560bc50e1942d5c7335c937c8ac513aa87bb41ea51ae21fa02f661151d5a066",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 600,
+          "fps": 30.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 52.72435580000092
+        },
+        "cache_sha256": "5ef75e0c4a364b9682167bada3a3f0e4ea484a7d0cb49737af079cbfeb46116d",
+        "detections": 134513,
+        "cache_location": "shared input cache",
+        "labels_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+        "seqinfo_sha256": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa"
+      },
+      "MOT17-04-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-04-FRCNN-raw.mp4",
+          "source_sha256": "ab0d2fc03bce5e112abe9a173de7a2d70b39875c0af3eca49d6160c6e317e495",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 1050,
+          "fps": 30.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 101.50605709999945
+        },
+        "cache_sha256": "0793f6fa4c20a74d36ff3dbcfa356bb10bc9faa3fea48f4e53f9c43f1737113e",
+        "detections": 280451,
+        "cache_location": "shared input cache",
+        "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+        "seqinfo_sha256": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888"
+      },
+      "MOT17-10-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-10-FRCNN-raw.mp4",
+          "source_sha256": "0780ec0d648cfbca71a92cf0e45811e591b0f014307e3291a5f970112d855d01",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 654,
+          "fps": 30.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 60.12618289999955
+        },
+        "cache_sha256": "24b2f62e089f733eb6b261b8a71b1826e36c228841806bb859da193727ad84e0",
+        "detections": 127837,
+        "cache_location": "shared input cache",
+        "labels_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+        "seqinfo_sha256": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd"
+      },
+      "MOT17-11-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-11-FRCNN-raw.mp4",
+          "source_sha256": "315f28aedefb503d4b7405a36475481eefd7d3072ab9c27286716ed224736ec5",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 900,
+          "fps": 30.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 84.19476089999989
+        },
+        "cache_sha256": "7b389ea66f9d5b4fd7877d90f190691849d088b6a28c0331faabfa4c48bf76bd",
+        "detections": 225431,
+        "cache_location": "shared input cache",
+        "labels_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+        "seqinfo_sha256": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f"
+      },
+      "MOT17-13-FRCNN": {
+        "header": {
+          "schema": "pedestrian-xywh-v1",
+          "source": "MOT17-13-FRCNN-raw.mp4",
+          "source_sha256": "3c643abd4f37f1c67815c5faaebac6bea98fe536e45d97aa82e9682991e47fae",
+          "decoded_size": [
+            960,
+            540
+          ],
+          "reference_size": [
+            1920,
+            1080
+          ],
+          "frame_count": 750,
+          "fps": 25.0,
+          "origin": "onnx",
+          "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+          "imgsz": 640,
+          "device": "cpu",
+          "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+          "warmup": 12,
+          "provider": "CPUExecutionProvider",
+          "onnxruntime": "1.24.4",
+          "opencv": "5.1.0",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "ort_intra_threads": 4,
+          "confidence_floor": 0.001,
+          "nms_iou": 0.7,
+          "maximum_detections": 300,
+          "cache_build_wall_seconds": 70.48956429999998
+        },
+        "cache_sha256": "303102aa3e5c581fc2e6ddef1ceca2bf5a134c6fefe6ea64435dc0557765e8ba",
+        "detections": 142665,
+        "cache_location": "shared input cache",
+        "labels_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+        "seqinfo_sha256": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af"
+      }
+    }
+  },
+  "scores": {
+    "A_high_only": {
+      "MOT17-02-FRCNN": {
+        "IDF1": 0.1752767527675277,
+        "IDSW": 165,
+        "HOTA": 0.17476313598610868,
+        "DetA": 0.15322176509392457,
+        "AssA": 0.20145603414868324,
+        "LocA": 0.7914271916192885,
+        "FP": 1437,
+        "FN": 14751,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.3121500000465858,
+          "p95_ms": 2.90829999995594
+        }
+      },
+      "MOT17-04-FRCNN": {
+        "IDF1": 0.2921252139887503,
+        "IDSW": 322,
+        "HOTA": 0.27088641798275365,
+        "DetA": 0.24807420758986765,
+        "AssA": 0.30384016090812066,
+        "LocA": 0.7937954291514356,
+        "FP": 2939,
+        "FN": 32629,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 2.121749999957956,
+          "p95_ms": 4.355514999934939
+        }
+      },
+      "MOT17-10-FRCNN": {
+        "IDF1": 0.23995003406768112,
+        "IDSW": 249,
+        "HOTA": 0.22163672392491396,
+        "DetA": 0.2416643292487597,
+        "AssA": 0.2065322298371312,
+        "LocA": 0.7830771978551887,
+        "FP": 712,
+        "FN": 8778,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.0849500000631451,
+          "p95_ms": 1.7238399999939704
+        }
+      },
+      "MOT17-11-FRCNN": {
+        "IDF1": 0.44686648501362397,
+        "IDSW": 99,
+        "HOTA": 0.4107386025423149,
+        "DetA": 0.44162740524356847,
+        "AssA": 0.3835957659528231,
+        "LocA": 0.8400846923789421,
+        "FP": 721,
+        "FN": 4179,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 0.8998999999789703,
+          "p95_ms": 1.6206850000116897
+        }
+      },
+      "MOT17-13-FRCNN": {
+        "IDF1": 0.2532025074952303,
+        "IDSW": 179,
+        "HOTA": 0.2196973454273729,
+        "DetA": 0.1591490969679225,
+        "AssA": 0.30939004250466934,
+        "LocA": 0.7670672249060622,
+        "FP": 555,
+        "FN": 9163,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 0.6313000000659486,
+          "p95_ms": 1.953260000004775
+        }
+      },
+      "COMBINED_SEQ": {
+        "IDF1": 0.27831559274022805,
+        "IDSW": 1014,
+        "HOTA": 0.2620631450154843,
+        "DetA": 0.2375930996674023,
+        "AssA": 0.2949131772732249,
+        "LocA": 0.7979926953964442,
+        "FP": 6364,
+        "FN": 69500,
+        "low_links": 0,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.1887000000001535,
+          "p95_ms": 3.1852100000378414
+        }
+      }
+    },
+    "B_lower_threshold": {
+      "MOT17-02-FRCNN": {
+        "IDF1": 0.1871187455559298,
+        "IDSW": 299,
+        "HOTA": 0.17583704483673404,
+        "DetA": 0.17780901172470814,
+        "AssA": 0.17843167054203404,
+        "LocA": 0.7708999264846925,
+        "FP": 3394,
+        "FN": 13835,
+        "low_links": 2936,
+        "low_births": 315,
+        "association": {
+          "median_ms": 2.1029499999940526,
+          "p95_ms": 3.2867350000287825
+        }
+      },
+      "MOT17-04-FRCNN": {
+        "IDF1": 0.2857980237816111,
+        "IDSW": 561,
+        "HOTA": 0.26760176644101186,
+        "DetA": 0.2784311500204957,
+        "AssA": 0.2677143299137685,
+        "LocA": 0.7805174070881116,
+        "FP": 6499,
+        "FN": 29961,
+        "low_links": 5771,
+        "low_births": 473,
+        "association": {
+          "median_ms": 2.9697499999770116,
+          "p95_ms": 5.52276500005746
+        }
+      },
+      "MOT17-10-FRCNN": {
+        "IDF1": 0.21993093721122514,
+        "IDSW": 550,
+        "HOTA": 0.20631754159012355,
+        "DetA": 0.27607260389361493,
+        "AssA": 0.16002783907901508,
+        "LocA": 0.7580665272175514,
+        "FP": 2637,
+        "FN": 7754,
+        "low_links": 2625,
+        "low_births": 521,
+        "association": {
+          "median_ms": 2.217200000018238,
+          "p95_ms": 4.573615000026621
+        }
+      },
+      "MOT17-11-FRCNN": {
+        "IDF1": 0.39432555902861266,
+        "IDSW": 140,
+        "HOTA": 0.3720713316686531,
+        "DetA": 0.4283776010785494,
+        "AssA": 0.32510426073632953,
+        "LocA": 0.8305699622527657,
+        "FP": 1717,
+        "FN": 3953,
+        "low_links": 978,
+        "low_births": 277,
+        "association": {
+          "median_ms": 1.1280999999598862,
+          "p95_ms": 1.9725050000886306
+        }
+      },
+      "MOT17-13-FRCNN": {
+        "IDF1": 0.25931722019358955,
+        "IDSW": 423,
+        "HOTA": 0.2280555531521049,
+        "DetA": 0.20611782990976238,
+        "AssA": 0.26568068257549454,
+        "LocA": 0.7380682379330871,
+        "FP": 2227,
+        "FN": 8258,
+        "low_links": 2138,
+        "low_births": 465,
+        "association": {
+          "median_ms": 1.2234499999976833,
+          "p95_ms": 2.656305000004977
+        }
+      },
+      "COMBINED_SEQ": {
+        "IDF1": 0.268506703833847,
+        "IDSW": 1973,
+        "HOTA": 0.2537055862467472,
+        "DetA": 0.2646691538261795,
+        "AssA": 0.25196057041465264,
+        "LocA": 0.7796890632669452,
+        "FP": 16474,
+        "FN": 63761,
+        "low_links": 14448,
+        "low_births": 2051,
+        "association": {
+          "median_ms": 1.9345999999700325,
+          "p95_ms": 4.223469999936923
+        }
+      }
+    },
+    "C_two_stage": {
+      "MOT17-02-FRCNN": {
+        "IDF1": 0.1937042169867353,
+        "IDSW": 184,
+        "HOTA": 0.18222550150192773,
+        "DetA": 0.17079315138411674,
+        "AssA": 0.1965907163001316,
+        "LocA": 0.779199571801947,
+        "FP": 2296,
+        "FN": 14203,
+        "low_links": 1658,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.836549999950421,
+          "p95_ms": 3.257245000025932
+        }
+      },
+      "MOT17-04-FRCNN": {
+        "IDF1": 0.32285933053063465,
+        "IDSW": 337,
+        "HOTA": 0.29121715591035335,
+        "DetA": 0.27207680130667206,
+        "AssA": 0.3214066839836627,
+        "LocA": 0.7838184110546819,
+        "FP": 4805,
+        "FN": 30700,
+        "low_links": 3806,
+        "low_births": 0,
+        "association": {
+          "median_ms": 2.675100000033126,
+          "p95_ms": 4.692864999992707
+        }
+      },
+      "MOT17-10-FRCNN": {
+        "IDF1": 0.24830129049249408,
+        "IDSW": 266,
+        "HOTA": 0.23015222350480202,
+        "DetA": 0.2700638205488467,
+        "AssA": 0.2004096658101969,
+        "LocA": 0.7703704061092188,
+        "FP": 1422,
+        "FN": 8115,
+        "low_links": 1519,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.5275999999744272,
+          "p95_ms": 2.403160000062599
+        }
+      },
+      "MOT17-11-FRCNN": {
+        "IDF1": 0.4593953023488256,
+        "IDSW": 86,
+        "HOTA": 0.4155024224239955,
+        "DetA": 0.44079997932209325,
+        "AssA": 0.3934723199036095,
+        "LocA": 0.834056976173621,
+        "FP": 1168,
+        "FN": 4032,
+        "low_links": 616,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.0229000000094857,
+          "p95_ms": 1.6887300000405503
+        }
+      },
+      "MOT17-13-FRCNN": {
+        "IDF1": 0.2796797175461825,
+        "IDSW": 192,
+        "HOTA": 0.24198247263684686,
+        "DetA": 0.19204760896445086,
+        "AssA": 0.31382837758849,
+        "LocA": 0.7503491586297687,
+        "FP": 1198,
+        "FN": 8621,
+        "low_links": 1192,
+        "low_births": 0,
+        "association": {
+          "median_ms": 0.966600000026574,
+          "p95_ms": 2.21588499996983
+        }
+      },
+      "COMBINED_SEQ": {
+        "IDF1": 0.30100187162831665,
+        "IDSW": 1065,
+        "HOTA": 0.27681974833710293,
+        "DetA": 0.25944128331898075,
+        "AssA": 0.3027657860544237,
+        "LocA": 0.7864153910286025,
+        "FP": 10889,
+        "FN": 65671,
+        "low_links": 8791,
+        "low_births": 0,
+        "association": {
+          "median_ms": 1.5728999999851112,
+          "p95_ms": 3.466265000008661
+        }
+      }
+    }
+  },
+  "frames": 3954,
+  "wall_seconds": 37.11335169999995,
+  "round3_baseline": {
+    "exact_metric_match": true,
+    "exact_cache_match": true,
+    "metrics": {
+      "IDF1": 0.27831559274022805,
+      "IDSW": 1014,
+      "HOTA": 0.2620631450154843,
+      "DetA": 0.2375930996674023,
+      "AssA": 0.2949131772732249,
+      "LocA": 0.7979926953964442
+    }
+  }
+}

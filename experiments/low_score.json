@@ -1,0 +1,9 @@
+{
+  "development": ["MOT17-05-FRCNN", "MOT17-09-FRCNN"],
+  "evaluation": ["MOT17-02-FRCNN", "MOT17-04-FRCNN", "MOT17-10-FRCNN", "MOT17-11-FRCNN", "MOT17-13-FRCNN"],
+  "input_size": 640,
+  "high_threshold": 0.32,
+  "low_threshold_candidates": [0.12, 0.20, 0.26, 0.28],
+  "association_iou": 0.30,
+  "max_age_frames": 12
+}
