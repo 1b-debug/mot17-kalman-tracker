@@ -1,92 +1,62 @@
-# MOT17 多目标跟踪
+# 离线视频行人感知
 
-固定输入 Faster R-CNN 公共检测框，对比上一观测框匹配与卡尔曼预测后匹配。以原先的 05、09 为开发序列，冻结关联规则后在 **04、10、13 共 2,454 帧**上运行。无人工漏检时，卡尔曼把合并 IDF1 从 **51.89 提高到 54.45**，ID 切换从 **1,095 降到 776**。其中 13 序列 IDF1 提高 11.04 点，04 只提高 0.55 点。
+把 [COCO 自训 YOLO11n](https://github.com/1b-debug/coco2017-scratch-detector) 和 MOT17 目标跟踪接起来。从视频或图像序列生成带置信度的检测框、带 ID 的轨迹和可播放的回放，并把检测缓存冻结下来，方便单独比较关联方法。
 
-![逐序列 IDF1 与 ID 切换随观测随机删减概率的变化](results/generalization/dropout.svg)
+在 **MOT17 五段共 3,954 帧**上，自训检测器换用卡尔曼关联后，ID 切换从 **1,265 降到 1,014**，HOTA 从 **26.12 升至 26.21**。固定卡尔曼关联时，官方权重的 HOTA 为 **32.96**。同样是卡尔曼，个别序列的分数和 ID 切换也会变差。
 
-[复现命令](#复现) · [逐序列及逐种子原始指标](results/generalization/metrics.json) · [固定实验配置](experiments/generalization.json)
+![离线视频感知短演示，左侧自训 YOLO11n，右侧官方预训练 YOLO11n](results/video-perception/demo.svg)
 
-## 跨序列实测
+[直接打开短演示](results/video-perception/demo.svg) · [入口代码](perception.py) · [完整实验结果](results/video-perception/metrics.json) · [复现说明](docs/video-perception.md) · [原有公共检测框实验](docs/public-box-tracking.md)
 
-| 序列 | 帧数 | 上一框 IDF1 | 卡尔曼 IDF1 | 上一框 IDSW | 卡尔曼 IDSW |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MOT17-04-FRCNN | 1,050 | 56.83 | 57.38 | 72 | 71 |
-| MOT17-10-FRCNN | 654 | 43.26 | 45.16 | 364 | 326 |
-| MOT17-13-FRCNN | 750 | 42.35 | 53.39 | 659 | 379 |
-| TrackEval 合并 | 2,454 | 51.89 | 54.45 | 1,095 | 776 |
+短演示播放实际检测框和跟踪 ID，只显示模型输出的几何图形。原视频由 MOTChallenge 提供，可在本地运行时加入回放背景。 [MOT17 官方档案](https://motchallenge.net/data/MOT17/)
 
-两个版本使用相同的检测得分下限 0.50、关联 IoU 门槛 0.30、最多缺失 12 帧。实验按帧逐框验证输出几何一致。卡尔曼预测只用于匹配，未观测帧不会输出预测框。汇总采用 TrackEval 的 CLEAR 和 Identity 指标，IDF1 以百分制显示。这三段来自 MOT17 有公开标注的 `train` 划分。
+## 2×2 实测
 
-在保留框上按 10%、25%、45% 的概率模拟随机漏失，每档跑 3 个固定种子。对同一序列和种子，较高档沿用较低档的删框并继续删减。图中曲线为种子均值，阴影为最小至最大值。在 25% 档，卡尔曼的 IDF1 平均提升分别为 0.72、3.05 和 15.46 点。04 在 45% 档的种子 2027 下，两者 IDSW 相同。随机删框衡量独立漏失下的表现，真实遮挡会造成更长、成段的漏检。
+| 检测器 | 关联方法 | IDF1 | IDSW | HOTA | DetA | AssA |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| COCO 自训 YOLO11n | 上一框匹配 | 27.24 | 1,265 | 26.12 | 23.77 | 29.27 |
+| COCO 自训 YOLO11n | 卡尔曼预测 | 27.83 | 1,014 | 26.21 | 23.76 | 29.49 |
+| Ultralytics 官方 YOLO11n | 上一框匹配 | 34.86 | 867 | 32.14 | 26.80 | 38.97 |
+| Ultralytics 官方 YOLO11n | 卡尔曼预测 | 36.33 | 607 | 32.96 | 26.79 | 40.96 |
 
-## 两个案例
+除 IDSW 外按 0–100 显示。每个检测器的两个关联版本读取同一份缓存，逐帧框坐标与置信度逐项相同。HOTA 使用与轨迹 ID 有关的对齐来决定匹配，因此 DetA 仍可能略有差异。自训版在 13 序列的 IDSW 从 382 降到 179，在 11 序列却从 95 增到 99，HOTA 从 42.56 降到 41.07。 [逐序列指标和缓存哈希](results/video-perception/metrics.json)
 
-- **漏检后恢复同一 ID。** 10 序列 10% 档、种子 2026。真实行人 8 在 26 帧由两种方法关联到 ID 10。27 帧删框前与真值最佳 IoU 是 0.88，删框后是 0.18。28 帧卡尔曼仍关联到 ID 10，上一框版本生成了 ID 39。
-- **一个跟踪 ID 转到了另一名行人。** 10 序列原始检测。卡尔曼的 ID 15 在第 3 帧匹配行人 28，到了第 7 帧匹配行人 27。行人 27 第 6 帧在两种方法中都是 ID 18。第 7 帧上一框仍保留 ID 18，卡尔曼转为 ID 15。案例使用逐帧 IoU 0.50 对齐，逐帧框坐标与 IoU 可查。 [案例原始数值](results/generalization/metrics.json)
+![五个固定评估序列的检测与跟踪对照](results/video-perception/comparison.svg)
 
-## 复现
+05、09 用于选择分数门槛和共用关联 IoU。本轮评估使用 02、04、10、11、13。02、11 是项目首次纳入的序列，04、10、13 曾用于第二轮公共检测框评估。两个检测器独立选出的分数门槛恰好都是 0.32，共用关联门槛 0.30，最多允许缺失 12 帧。 [开发选择明细](results/video-perception/selection.json) · [序列划分和候选配置](experiments/video_perception.json)
+
+## 耗时
+
+| 检测器与关联 | 检测中位数（ms/帧） | 关联中位数（ms/帧） | 流水线中位数（ms/帧） |
+| --- | ---: | ---: | ---: |
+| 自训 / 上一框 | 89.62 | 0.44 | 92.04 |
+| 自训 / 卡尔曼 | 89.62 | 1.40 | 93.04 |
+| 官方 / 上一框 | 90.38 | 0.56 | 92.92 |
+| 官方 / 卡尔曼 | 90.38 | 1.91 | 94.40 |
+
+硬件为 Intel Core i7-14650HX，ONNX Runtime 1.24.4 CPU 后端，推理输入 640×640。每份模型和视频预热 12 次。流水线按帧合计已实测的解码、检测和关联耗时，缓存读写、绘图及视频编码另计。后台还有 COCO GPU 训练，延迟反映这次机器负载下的实测。报告保留每阶段总秒数和 P95。 [计时范围](docs/video-perception.md)
+
+## 逐帧失败案例
+
+- **检测漏失后断轨。** 在 02 序列，自训模型与上一框关联给行人 17 在第 128 帧分配 ID 40。第 129–141 帧持续有真值，但得分达到 0.32 且与该真值 IoU 达到 0.50 的候选连续缺失 13 帧，超过 12 帧保留期。第 142 帧重新出现有效检测，置信度 0.330，真值 IoU 0.575，创建新 ID 43。
+- **两人都有框，ID 仍串了。** 同一序列中，行人 2 第 19 帧为 ID 1。第 20 帧其框与真值 IoU 为 0.782，置信度 0.508，关联却选择了曾属于行人 8 的 ID 15，旧框到该检测框的匹配 IoU 是 0.807。此时行人 8 也有合格检测，并被标为 ID 6。
+
+[逐帧证据与坐标](results/video-perception/cases_audit.json)
+
+## 一条命令复现
+
+先按说明安装 Python 依赖、准备视频并生成 COCO 自训权重。以下命令从本仓库运行，输出可直接打开的 H.264 回放、检测缓存、轨迹 JSONL 和耗时报告。 [准备步骤和完整评估命令](docs/video-perception.md)
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-core.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-完整实验只需官方标注与公共检测框。各次试验的 MOT 格式轨迹生成在 `results/generalization/raw/`。
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe prepare_data.py --labels-only --sequences MOT17-04-FRCNN MOT17-10-FRCNN MOT17-13-FRCNN
-.\.venv\Scripts\python.exe evaluate_generalization.py
-.\.venv\Scripts\python.exe plot_generalization.py
+.\.venv\Scripts\python.exe perception.py --source data/MOT17-11-FRCNN-raw.mp4 --detector-project ../coco2017 --weights ../coco2017/runs/scale-small/weights/selected.onnx --reference-size 1920 1080 --threshold 0.32 --limit 120 --output results/quick-video
 ```
 
 ## 复试追问
 
-1. 两版输出的框坐标和数量一样，为什么 IDF1 和 IDSW 可以差很多？
-2. 卡尔曼为何能在第 27 帧没有合格检测的情况下保住原 ID？请指出更新状态、预测和匹配发生的顺序。
-3. 第 7 帧 ID 15 转到另一人时，为什么恒速位置预测可能误导 IoU 匹配？从诊断里的框坐标和重叠出发，如何设计实验验证外观特征是否有帮助？
-
-## 首轮开发序列实验
-
-### 首轮复现与演示
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe prepare_data.py
-.\.venv\Scripts\python.exe run_tracking.py --limit 40 --no-video --output results/smoke
-.\.venv\Scripts\python.exe run_tracking.py
-```
-
-完整运行会生成 `results/videos/MOT17-05-FRCNN.mp4` 与 `results/videos/MOT17-09-FRCNN.mp4`。左侧使用上一观测框，右侧使用卡尔曼预测，框旁显示跟踪 ID，脚部短线表示最近 20 个观测点。运行还会在相同目录生成选中案例的并排帧。视频由 MOTChallenge 官方片段生成，按上面的命令在本地复现。
-
-输入为 MOT17 训练划分中两段带标注的视频和该基准提供的 Faster R-CNN 公共检测。05 为移动平台街景，837 帧，14 fps。09 为低角度行人街景，525 帧，30 fps。两组都使用得分至少 0.50 的检测、0.30 的关联 IoU 门槛，允许缺失 12 帧。卡尔曼状态包含框中心、宽高及每帧变化率。新 ID 从每个序列的第一帧单独编号。
-
-### 首轮实测
-
-| 序列 | 上一框 IDF1 | 卡尔曼 IDF1 | 上一框 ID 切换 | 卡尔曼 ID 切换 |
-| --- | ---: | ---: | ---: | ---: |
-| MOT17-05-FRCNN | 54.67 | 57.02 | 76 | 47 |
-| MOT17-09-FRCNN | 51.64 | 56.57 | 31 | 31 |
-| TrackEval 合并（1,362 帧） | 53.33 | 56.82 | 107 | 78 |
-
-加入预测后，合并 IDF1 提升 3.49 点，ID 切换减少 29 次。09 的 IDF1 提升，切换次数仍为 31。发布的 [metrics.json](results/metrics.json) 保留两段检测文件哈希、逐序列指标和案例帧。IDF1 按 0–100 显示，合并值由 TrackEval 汇总。
-
-### 遮挡案例
-
-09 序列的真实行人 12 在第 215 帧的标注可见度为 0，与另一人的框 IoU 为 0.58。第 219 帧重新有同类匹配，可见度为 0.67。两帧之间，卡尔曼版本在案例诊断里从 ID 6 变为 21，上一框版本仍为 6。回放中可对照 `MOT17-09-FRCNN-case-0215.jpg` 和 `MOT17-09-FRCNN-case-0219.jpg`。这个样例说明在行人重叠时，单靠位置预测和 IoU 仍可能改变身份。案例根据逐帧同类 IoU 0.50 对齐，汇总指标使用 TrackEval 的完整 MOT17 规则。
-
-结果仅覆盖两段有标签的序列。实现使用图像平面恒速模型，没有外观特征和相机运动补偿。漏检期间轨迹用于后续关联，视频只画当帧有检测的框。
+1. 同一份检测缓存如何控制关联对照中的变量？为什么卡尔曼会降低 IDSW，却有时让 HOTA 或 IDF1 下降？
+2. 一个框经过等比例缩放、填充和解码后，如何从 960×540 的预览栅格映射回 1920×1080 的标注栅格？
+3. 怎样从第 129–141 帧的候选和第 20 帧的匹配日志，判断是检测阶段缺失还是关联选择错误？
 
 ## 实现与来源
 
-项目内实现 IoU、用对偶势与增广路径求解的匈牙利算法、卡尔曼预测与更新、轨迹生命期和双栏视频。TrackEval 计算官方指标，NumPy 计算矩阵，OpenCV 和 FFmpeg 处理视频。Codex 协助编写代码、运行对照、验证报告和整理文档。数据和检测框由 MOTChallenge 提供，本仓库发布代码和汇总结果。
-
-[MOT17 官方档案](https://motchallenge.net/data/MOT17/) · [官方标签压缩包](https://motchallenge.net/data/MOT17Labels.zip) · [TrackEval](https://github.com/JonathonLuiten/TrackEval)
-
-### 首轮面试追问
-
-1. `associate` 为什么给低于门槛的配对加大代价？匹配后丢弃这类配对，对有效匹配数量有什么影响？
-2. `BoxKalman` 的转移矩阵中哪个块把速度加到位置？为什么匹配之前预测，拿到检测之后再更新？
-3. `Tracker.step` 为什么让两个版本只输出当帧检测框？怎样从 09 的第 215 和 219 帧解释其 ID 交换？
+Ultralytics 提供 YOLO11n 结构和官方权重，COCO 仓库提供本项目自训权重与 ONNX 坐标转换。MOTChallenge 提供序列与标注，TrackEval 负责标准指标。项目代码实现视频和图像输入、实验缓存、IoU、匈牙利匹配、卡尔曼关联、失败审计和回放。Codex 协助编写代码、运行实验和核验结果。

@@ -117,13 +117,20 @@ class Tracker:
         self.tracks = []
         self.next_id = 1
 
-    def step(self, frame, detections):
+    def step(self, frame, detections, *, matches_out=None):
         self.tracks = [track for track in self.tracks if frame - track.last_frame <= self.max_age + 1]
         predictions = [track.kalman.predict() if track.kalman else track.box for track in self.tracks]
         matches = associate(predictions, detections, self.gate)
         assignments = {}
         for track_index, detection_index in matches:
             track = self.tracks[track_index]
+            if matches_out is not None:
+                prediction = predictions[track_index]
+                matches_out[detection_index] = {
+                    'association_iou': float(iou_matrix([prediction], [detections[detection_index]])[0, 0]),
+                    'reference_bbox': [float(value) for value in prediction],
+                    'previous_observation_frame': track.last_frame,
+                }
             track.box = detections[detection_index]
             track.last_frame = frame
             if track.kalman:

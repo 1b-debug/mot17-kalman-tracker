@@ -57,7 +57,7 @@ def save_predictions(runs, sequence, output):
                     stream.write(f'{frame},{identifier},{rectangle},1,-1,-1,-1\n')
 
 
-def metrics(gt, output, lengths):
+def metrics(gt, output, lengths, *, include_hota=False):
     configuration = trackeval.datasets.MotChallenge2DBox.get_default_dataset_config()
     configuration.update({
         'GT_FOLDER': str(gt), 'TRACKERS_FOLDER': str(output / 'tracks'),
@@ -71,7 +71,10 @@ def metrics(gt, output, lengths):
         'OUTPUT_SUMMARY': False, 'OUTPUT_DETAILED': False, 'PLOT_CURVES': False,
     })
     evaluator = trackeval.Evaluator(settings)
-    scores, _ = evaluator.evaluate([dataset], [trackeval.metrics.CLEAR(), trackeval.metrics.Identity()])
+    calculators = [trackeval.metrics.CLEAR(), trackeval.metrics.Identity()]
+    if include_hota:
+        calculators.append(trackeval.metrics.HOTA())
+    scores, _ = evaluator.evaluate([dataset], calculators)
     summary = {}
     for variant, sequences in scores[dataset.get_name()].items():
         summary[variant] = {}
@@ -80,6 +83,9 @@ def metrics(gt, output, lengths):
             summary[variant][sequence] = {
                 'IDF1': float(value['Identity']['IDF1']), 'IDSW': int(value['CLEAR']['IDSW']),
             }
+            if include_hota:
+                summary[variant][sequence].update({key: float(np.mean(value['HOTA'][key]))
+                                                   for key in ('HOTA', 'DetA', 'AssA', 'LocA')})
     return summary
 
 

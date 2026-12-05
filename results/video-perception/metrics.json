@@ -1,0 +1,1318 @@
+{
+  "protocol": {
+    "input": "official MOTChallenge raw sequence previews, one FRCNN copy per video",
+    "development": [
+      "MOT17-05-FRCNN",
+      "MOT17-09-FRCNN"
+    ],
+    "evaluation": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-11-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "previous_evaluation": [
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "new_sequences": [
+      "MOT17-02-FRCNN",
+      "MOT17-11-FRCNN"
+    ],
+    "input_size": 640,
+    "provider": "cpu",
+    "detection_threshold_candidates": [
+      0.03,
+      0.07,
+      0.12,
+      0.2,
+      0.32,
+      0.5
+    ],
+    "association_iou_candidates": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "max_age_frames": 12,
+    "detectors": {
+      "scratch": "runs/scale-small/weights/selected.onnx",
+      "official": "weights/yolo11n.onnx"
+    }
+  },
+  "thresholds": {
+    "scratch": 0.32,
+    "official": 0.32
+  },
+  "association_iou": 0.3,
+  "timing_scope": {
+    "decode": "sequential video read and decode",
+    "detector": "letterbox, ONNX forward, NMS and mapping into annotation pixels",
+    "association": "score filtering, box preparation, prediction, matching and identity update",
+    "pipeline": "per-frame sum of measured stages, excluding cache IO, drawing, setup and warmup"
+  },
+  "evaluation": {
+    "scratch": {
+      "scores": {
+        "last_box": {
+          "MOT17-02-FRCNN": {
+            "IDF1": 0.16135524991613553,
+            "IDSW": 186,
+            "HOTA": 0.16150780796027978,
+            "DetA": 0.15515647599529503,
+            "AssA": 0.17030886473781484,
+            "LocA": 0.7942263752479398
+          },
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.2981474688187821,
+            "IDSW": 330,
+            "HOTA": 0.2777397739670357,
+            "DetA": 0.2477034878336012,
+            "AssA": 0.31785358116052237,
+            "LocA": 0.7939010961856944
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.23234158528276175,
+            "IDSW": 272,
+            "HOTA": 0.21263364693511058,
+            "DetA": 0.24131022161601678,
+            "AssA": 0.1904134390112644,
+            "LocA": 0.782776764548657
+          },
+          "MOT17-11-FRCNN": {
+            "IDF1": 0.46970286752303103,
+            "IDSW": 95,
+            "HOTA": 0.42560208621551565,
+            "DetA": 0.44098053718409497,
+            "AssA": 0.4125867856678906,
+            "LocA": 0.8398744955102818
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.1792041428182066,
+            "IDSW": 382,
+            "HOTA": 0.17489478079039444,
+            "DetA": 0.15902589115173504,
+            "AssA": 0.19896808630463786,
+            "LocA": 0.7665337569319262
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.2724312643275366,
+            "IDSW": 1265,
+            "HOTA": 0.26120812222552336,
+            "DetA": 0.23769345253172658,
+            "AssA": 0.29273169861427467,
+            "LocA": 0.7982582533609163
+          }
+        },
+        "kalman": {
+          "MOT17-02-FRCNN": {
+            "IDF1": 0.1752767527675277,
+            "IDSW": 165,
+            "HOTA": 0.17476313598610868,
+            "DetA": 0.15322176509392457,
+            "AssA": 0.20145603414868324,
+            "LocA": 0.7914271916192885
+          },
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.2921252139887503,
+            "IDSW": 322,
+            "HOTA": 0.27088641798275365,
+            "DetA": 0.24807420758986765,
+            "AssA": 0.30384016090812066,
+            "LocA": 0.7937954291514356
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.23995003406768112,
+            "IDSW": 249,
+            "HOTA": 0.22163672392491396,
+            "DetA": 0.2416643292487597,
+            "AssA": 0.2065322298371312,
+            "LocA": 0.7830771978551887
+          },
+          "MOT17-11-FRCNN": {
+            "IDF1": 0.44686648501362397,
+            "IDSW": 99,
+            "HOTA": 0.4107386025423149,
+            "DetA": 0.44162740524356847,
+            "AssA": 0.3835957659528231,
+            "LocA": 0.8400846923789421
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.2532025074952303,
+            "IDSW": 179,
+            "HOTA": 0.2196973454273729,
+            "DetA": 0.1591490969679225,
+            "AssA": 0.30939004250466934,
+            "LocA": 0.7670672249060622
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.27831559274022805,
+            "IDSW": 1014,
+            "HOTA": 0.2620631450154843,
+            "DetA": 0.2375930996674023,
+            "AssA": 0.2949131772732249,
+            "LocA": 0.7979926953964442
+          }
+        }
+      },
+      "inputs": {
+        "MOT17-02-FRCNN": {
+          "frames": 600,
+          "accepted_detections": 5880,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-02-FRCNN-raw.mp4",
+            "source_sha256": "d560bc50e1942d5c7335c937c8ac513aa87bb41ea51ae21fa02f661151d5a066",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 600,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 52.72435580000092
+          },
+          "cache_sha256": "5ef75e0c4a364b9682167bada3a3f0e4ea484a7d0cb49737af079cbfeb46116d",
+          "ground_truth_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440"
+        },
+        "MOT17-04-FRCNN": {
+          "frames": 1050,
+          "accepted_detections": 17869,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-04-FRCNN-raw.mp4",
+            "source_sha256": "ab0d2fc03bce5e112abe9a173de7a2d70b39875c0af3eca49d6160c6e317e495",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 1050,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 101.50605709999945
+          },
+          "cache_sha256": "0793f6fa4c20a74d36ff3dbcfa356bb10bc9faa3fea48f4e53f9c43f1737113e",
+          "ground_truth_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948"
+        },
+        "MOT17-10-FRCNN": {
+          "frames": 654,
+          "accepted_detections": 4828,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-10-FRCNN-raw.mp4",
+            "source_sha256": "0780ec0d648cfbca71a92cf0e45811e591b0f014307e3291a5f970112d855d01",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 654,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 60.12618289999955
+          },
+          "cache_sha256": "24b2f62e089f733eb6b261b8a71b1826e36c228841806bb859da193727ad84e0",
+          "ground_truth_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0"
+        },
+        "MOT17-11-FRCNN": {
+          "frames": 900,
+          "accepted_detections": 6005,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-11-FRCNN-raw.mp4",
+            "source_sha256": "315f28aedefb503d4b7405a36475481eefd7d3072ab9c27286716ed224736ec5",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 900,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 84.19476089999989
+          },
+          "cache_sha256": "7b389ea66f9d5b4fd7877d90f190691849d088b6a28c0331faabfa4c48bf76bd",
+          "ground_truth_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93"
+        },
+        "MOT17-13-FRCNN": {
+          "frames": 750,
+          "accepted_detections": 3047,
+          "video_and_model": {
+            "source": "MOT17-13-FRCNN-raw.mp4",
+            "source_sha256": "3c643abd4f37f1c67815c5faaebac6bea98fe536e45d97aa82e9682991e47fae",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 750,
+            "fps": 25.0,
+            "origin": "onnx",
+            "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 70.48956429999998
+          },
+          "cache_sha256": "303102aa3e5c581fc2e6ddef1ceca2bf5a134c6fefe6ea64435dc0557765e8ba",
+          "ground_truth_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013"
+        }
+      },
+      "stage_timing": {
+        "last_box": {
+          "decode": {
+            "mean_ms": 1.9613416793331282,
+            "median_ms": 1.7827500005296315,
+            "p95_ms": 2.485734999973488,
+            "total_seconds": 7.755145000083189
+          },
+          "detector": {
+            "mean_ms": 89.48940971169138,
+            "median_ms": 89.61715000035042,
+            "p95_ms": 101.51070499987327,
+            "total_seconds": 353.8411260000277
+          },
+          "association": {
+            "mean_ms": 0.5349218765809791,
+            "median_ms": 0.4365000000063901,
+            "p95_ms": 1.2412100000119606,
+            "total_seconds": 2.1150811000011913
+          },
+          "pipeline": {
+            "mean_ms": 91.98567326760549,
+            "median_ms": 92.038700000586,
+            "p95_ms": 104.15105000011806,
+            "total_seconds": 363.71135210011215
+          }
+        },
+        "kalman": {
+          "decode": {
+            "mean_ms": 1.9613416793331282,
+            "median_ms": 1.7827500005296315,
+            "p95_ms": 2.485734999973488,
+            "total_seconds": 7.755145000083189
+          },
+          "detector": {
+            "mean_ms": 89.48940971169138,
+            "median_ms": 89.61715000035042,
+            "p95_ms": 101.51070499987327,
+            "total_seconds": 353.8411260000277
+          },
+          "association": {
+            "mean_ms": 1.6565130753663657,
+            "median_ms": 1.4001499999949374,
+            "p95_ms": 3.6061100000239317,
+            "total_seconds": 6.54985269999861
+          },
+          "pipeline": {
+            "mean_ms": 93.10726446639089,
+            "median_ms": 93.04454999931977,
+            "p95_ms": 105.90723499867352,
+            "total_seconds": 368.14612370010957
+          }
+        }
+      }
+    },
+    "official": {
+      "scores": {
+        "last_box": {
+          "MOT17-02-FRCNN": {
+            "IDF1": 0.2503224696878493,
+            "IDSW": 92,
+            "HOTA": 0.248326755381001,
+            "DetA": 0.18572559435620886,
+            "AssA": 0.33586937637134,
+            "LocA": 0.8385384312631595
+          },
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.37721426645733225,
+            "IDSW": 109,
+            "HOTA": 0.33950064076840103,
+            "DetA": 0.25681135465553473,
+            "AssA": 0.45117200122621837,
+            "LocA": 0.844721308324587
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.30833422488498985,
+            "IDSW": 191,
+            "HOTA": 0.2739271477571023,
+            "DetA": 0.3037995479997658,
+            "AssA": 0.25109345142906453,
+            "LocA": 0.7941337710351796
+          },
+          "MOT17-11-FRCNN": {
+            "IDF1": 0.515819992436657,
+            "IDSW": 47,
+            "HOTA": 0.4669865314480908,
+            "DetA": 0.49679733916782437,
+            "AssA": 0.44197581208625997,
+            "LocA": 0.8549233930249072
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.2563768021397351,
+            "IDSW": 428,
+            "HOTA": 0.23357601529173208,
+            "DetA": 0.21306531456117014,
+            "AssA": 0.26155740308539943,
+            "LocA": 0.7929212947571238
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.34863880649613815,
+            "IDSW": 867,
+            "HOTA": 0.32136503369420466,
+            "DetA": 0.2679990954499338,
+            "AssA": 0.3897401122168147,
+            "LocA": 0.8331499937385171
+          }
+        },
+        "kalman": {
+          "MOT17-02-FRCNN": {
+            "IDF1": 0.2606414996990283,
+            "IDSW": 95,
+            "HOTA": 0.2629136687367207,
+            "DetA": 0.184822385731184,
+            "AssA": 0.37867690399322756,
+            "LocA": 0.8371766014562642
+          },
+          "MOT17-04-FRCNN": {
+            "IDF1": 0.37635789840937567,
+            "IDSW": 110,
+            "HOTA": 0.339273669153086,
+            "DetA": 0.25674971731028784,
+            "AssA": 0.4506410025821905,
+            "LocA": 0.8446489700892423
+          },
+          "MOT17-10-FRCNN": {
+            "IDF1": 0.3357226917727613,
+            "IDSW": 172,
+            "HOTA": 0.29303668639053293,
+            "DetA": 0.3038802701994938,
+            "AssA": 0.2865129640838357,
+            "LocA": 0.7944341878146247
+          },
+          "MOT17-11-FRCNN": {
+            "IDF1": 0.512794655237615,
+            "IDSW": 52,
+            "HOTA": 0.46838816072938105,
+            "DetA": 0.49649118781438856,
+            "AssA": 0.4448431166573008,
+            "LocA": 0.8548873408737384
+          },
+          "MOT17-13-FRCNN": {
+            "IDF1": 0.3440537543218736,
+            "IDSW": 178,
+            "HOTA": 0.2734442189182545,
+            "DetA": 0.21431370277722817,
+            "AssA": 0.35386265278138246,
+            "LocA": 0.793539428934031
+          },
+          "COMBINED_SEQ": {
+            "IDF1": 0.3632786114945229,
+            "IDSW": 607,
+            "HOTA": 0.3295871404562411,
+            "DetA": 0.26793628667957237,
+            "AssA": 0.40958827769476547,
+            "LocA": 0.8330242961360161
+          }
+        }
+      },
+      "inputs": {
+        "MOT17-02-FRCNN": {
+          "frames": 600,
+          "accepted_detections": 5011,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-02-FRCNN-raw.mp4",
+            "source_sha256": "d560bc50e1942d5c7335c937c8ac513aa87bb41ea51ae21fa02f661151d5a066",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 600,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 56.20411400000012
+          },
+          "cache_sha256": "18203f355b8e8b0e3de5bd68a9d67f8085166d5bf0444e4c9d88894140b28858",
+          "ground_truth_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440"
+        },
+        "MOT17-04-FRCNN": {
+          "frames": 1050,
+          "accepted_detections": 15500,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-04-FRCNN-raw.mp4",
+            "source_sha256": "ab0d2fc03bce5e112abe9a173de7a2d70b39875c0af3eca49d6160c6e317e495",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 1050,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 98.21633049999946
+          },
+          "cache_sha256": "e48d29af1a4461344d0e8a0555fa98b8967f2b3296d007b2940d678d158a3978",
+          "ground_truth_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948"
+        },
+        "MOT17-10-FRCNN": {
+          "frames": 654,
+          "accepted_detections": 6156,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-10-FRCNN-raw.mp4",
+            "source_sha256": "0780ec0d648cfbca71a92cf0e45811e591b0f014307e3291a5f970112d855d01",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 654,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 61.32864309999968
+          },
+          "cache_sha256": "259771b6d08f90ab351c74e2ef53ec565fb66e7cc1e4a2e789c27f4e336c710a",
+          "ground_truth_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0"
+        },
+        "MOT17-11-FRCNN": {
+          "frames": 900,
+          "accepted_detections": 6448,
+          "video_and_model": {
+            "schema": "pedestrian-xywh-v1",
+            "source": "MOT17-11-FRCNN-raw.mp4",
+            "source_sha256": "315f28aedefb503d4b7405a36475481eefd7d3072ab9c27286716ed224736ec5",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 900,
+            "fps": 30.0,
+            "origin": "onnx",
+            "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 80.0334858999995
+          },
+          "cache_sha256": "f89b0c2275d6c53d6212fa07a177bac240d2aea6c3fa9b721d380cb2f245d056",
+          "ground_truth_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93"
+        },
+        "MOT17-13-FRCNN": {
+          "frames": 750,
+          "accepted_detections": 3702,
+          "video_and_model": {
+            "source": "MOT17-13-FRCNN-raw.mp4",
+            "source_sha256": "3c643abd4f37f1c67815c5faaebac6bea98fe536e45d97aa82e9682991e47fae",
+            "decoded_size": [
+              960,
+              540
+            ],
+            "reference_size": [
+              1920,
+              1080
+            ],
+            "frame_count": 750,
+            "fps": 25.0,
+            "origin": "onnx",
+            "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+            "imgsz": 640,
+            "device": "cpu",
+            "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+            "warmup": 12,
+            "provider": "CPUExecutionProvider",
+            "onnxruntime": "1.24.4",
+            "opencv": "5.1.0",
+            "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+            "ort_intra_threads": 4,
+            "confidence_floor": 0.001,
+            "nms_iou": 0.7,
+            "maximum_detections": 300,
+            "cache_build_wall_seconds": 71.50884860000002
+          },
+          "cache_sha256": "72b572153416ac511647b2ac1dcba5f775d0fc77bcdd04eef060b2f0ceec8f48",
+          "ground_truth_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013"
+        }
+      },
+      "stage_timing": {
+        "last_box": {
+          "decode": {
+            "mean_ms": 1.9374561709751683,
+            "median_ms": 1.7990499998461473,
+            "p95_ms": 2.478635000048257,
+            "total_seconds": 7.6607017000358155
+          },
+          "detector": {
+            "mean_ms": 89.08630829539696,
+            "median_ms": 90.37569999975403,
+            "p95_ms": 100.95568000015192,
+            "total_seconds": 352.2472629999996
+          },
+          "association": {
+            "mean_ms": 0.6235143652004456,
+            "median_ms": 0.5618000000140455,
+            "p95_ms": 1.1830750000029866,
+            "total_seconds": 2.465375800002562
+          },
+          "pipeline": {
+            "mean_ms": 91.64727883157258,
+            "median_ms": 92.91904999975031,
+            "p95_ms": 103.69723000088698,
+            "total_seconds": 362.373340500038
+          }
+        },
+        "kalman": {
+          "decode": {
+            "mean_ms": 1.9374561709751683,
+            "median_ms": 1.7990499998461473,
+            "p95_ms": 2.478635000048257,
+            "total_seconds": 7.6607017000358155
+          },
+          "detector": {
+            "mean_ms": 89.08630829539696,
+            "median_ms": 90.37569999975403,
+            "p95_ms": 100.95568000015192,
+            "total_seconds": 352.2472629999996
+          },
+          "association": {
+            "mean_ms": 2.070457814871005,
+            "median_ms": 1.9146500000033484,
+            "p95_ms": 3.816145000013193,
+            "total_seconds": 8.186590199999955
+          },
+          "pipeline": {
+            "mean_ms": 93.09422228124313,
+            "median_ms": 94.40275000000042,
+            "p95_ms": 105.33173000047498,
+            "total_seconds": 368.0945549000354
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "detection_gap": {
+      "sequence": "MOT17-02-FRCNN",
+      "detector": "scratch",
+      "association": "last_box",
+      "ground_truth_match_iou": 0.5,
+      "target_id": 17,
+      "before": {
+        "frame": 128,
+        "target_id": 17,
+        "ground_truth_bbox": [
+          1093.0,
+          438.0,
+          38.0,
+          108.0
+        ],
+        "visibility": 0.54058,
+        "ground_truth_iou": 0.5273349226097013,
+        "track_id": 40,
+        "bbox": [
+          1087.1903076171875,
+          442.4640197753906,
+          49.484130859375,
+          147.34457397460938
+        ],
+        "score": 0.37444061040878296,
+        "match": {
+          "association_iou": 0.9419809622819721,
+          "reference_bbox": [
+            1089.9654541015625,
+            442.5986022949219,
+            46.6776123046875,
+            147.14096069335938
+          ],
+          "previous_observation_frame": 127
+        }
+      },
+      "gap": [
+        {
+          "frame": 129,
+          "ground_truth_bbox": [
+            1093.0,
+            438.0,
+            38.0,
+            108.0
+          ],
+          "visibility": 0.54058,
+          "best_cached_detection": {
+            "bbox": [
+              1097.1243896484375,
+              438.60040283203125,
+              46.05615234375,
+              122.029052734375
+            ],
+            "score": 0.011032074689865112,
+            "ground_truth_iou": 0.5978064047209819
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              784.814453125,
+              454.92352294921875,
+              102.93255615234375,
+              246.7176513671875
+            ],
+            "score": 0.8091696500778198,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 130,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1090.591796875,
+              442.83050537109375,
+              47.5689697265625,
+              147.1943359375
+            ],
+            "score": 0.2899169921875,
+            "ground_truth_iou": 0.5595907837425427
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              685.0654907226562,
+              436.75616455078125,
+              101.5264892578125,
+              324.23297119140625
+            ],
+            "score": 0.7943524122238159,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 131,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1090.191650390625,
+              442.4696960449219,
+              47.4234619140625,
+              147.36068725585938
+            ],
+            "score": 0.25067034363746643,
+            "ground_truth_iou": 0.5637116715763464
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              688.1845092773438,
+              435.77178955078125,
+              96.59912109375,
+              331.11053466796875
+            ],
+            "score": 0.8147143125534058,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 132,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1091.85107421875,
+              443.3735046386719,
+              45.9124755859375,
+              143.22872924804688
+            ],
+            "score": 0.2411138415336609,
+            "ground_truth_iou": 0.5898463664936432
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              690.3466796875,
+              435.37042236328125,
+              95.03533935546875,
+              327.71380615234375
+            ],
+            "score": 0.8218324780464172,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 133,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1096.3792724609375,
+              441.7196044921875,
+              42.8983154296875,
+              139.822509765625
+            ],
+            "score": 0.16349515318870544,
+            "ground_truth_iou": 0.5470189380954331
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              693.75146484375,
+              436.937255859375,
+              92.581787109375,
+              328.41143798828125
+            ],
+            "score": 0.8229469060897827,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 134,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1095.19189453125,
+              440.7301025390625,
+              45.42578125,
+              140.77850341796875
+            ],
+            "score": 0.2182166874408722,
+            "ground_truth_iou": 0.5513036629376551
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              693.7412719726562,
+              437.4337463378906,
+              93.92242431640625,
+              328.3175964355469
+            ],
+            "score": 0.8102444410324097,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 135,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1093.0126953125,
+              440.395751953125,
+              48.01025390625,
+              144.82232666015625
+            ],
+            "score": 0.23333525657653809,
+            "ground_truth_iou": 0.560804188083298
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              692.824951171875,
+              437.53875732421875,
+              96.456298828125,
+              327.73101806640625
+            ],
+            "score": 0.8149368166923523,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 136,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1094.358154296875,
+              440.98773193359375,
+              45.4981689453125,
+              138.87420654296875
+            ],
+            "score": 0.18747162818908691,
+            "ground_truth_iou": 0.5757935470916334
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              693.4988403320312,
+              436.905029296875,
+              99.26708984375,
+              325.1607666015625
+            ],
+            "score": 0.8143666982650757,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 137,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1094.5770263671875,
+              439.3625793457031,
+              46.216796875,
+              142.12533569335938
+            ],
+            "score": 0.24062392115592957,
+            "ground_truth_iou": 0.5631896505427447
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              695.7756958007812,
+              434.731201171875,
+              99.5928955078125,
+              325.87921142578125
+            ],
+            "score": 0.8117078542709351,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 138,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1095.74169921875,
+              438.7276611328125,
+              46.37939453125,
+              143.18798828125
+            ],
+            "score": 0.3131878972053528,
+            "ground_truth_iou": 0.5349149833711785
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              696.9838256835938,
+              434.6751708984375,
+              102.4515380859375,
+              328.5013427734375
+            ],
+            "score": 0.8139094114303589,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 139,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1099.85205078125,
+              441.74871826171875,
+              42.28564453125,
+              137.40032958984375
+            ],
+            "score": 0.2252991497516632,
+            "ground_truth_iou": 0.4793042875396656
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              699.3890991210938,
+              435.16973876953125,
+              101.272216796875,
+              327.86376953125
+            ],
+            "score": 0.7818073034286499,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 140,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1099.036865234375,
+              442.5359802246094,
+              41.857666015625,
+              137.70809936523438
+            ],
+            "score": 0.2219374179840088,
+            "ground_truth_iou": 0.49587377866965926
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              574.6090087890625,
+              433.13726806640625,
+              151.61090087890625,
+              415.69525146484375
+            ],
+            "score": 0.7690771818161011,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        },
+        {
+          "frame": 141,
+          "ground_truth_bbox": [
+            1092.0,
+            438.0,
+            39.0,
+            108.0
+          ],
+          "visibility": 0.53761,
+          "best_cached_detection": {
+            "bbox": [
+              1096.2939453125,
+              440.307861328125,
+              43.823486328125,
+              140.897705078125
+            ],
+            "score": 0.28816837072372437,
+            "ground_truth_iou": 0.545980903656552
+          },
+          "best_above_threshold_detection": {
+            "bbox": [
+              573.9267578125,
+              431.8534240722656,
+              152.1175537109375,
+              417.9989929199219
+            ],
+            "score": 0.7847216129302979,
+            "ground_truth_iou": 0.0
+          },
+          "track_id": null
+        }
+      ],
+      "after": {
+        "frame": 142,
+        "target_id": 17,
+        "ground_truth_bbox": [
+          1092.0,
+          438.0,
+          39.0,
+          108.0
+        ],
+        "visibility": 0.53761,
+        "ground_truth_iou": 0.575190375892939,
+        "track_id": 43,
+        "bbox": [
+          1093.54833984375,
+          440.710693359375,
+          46.5706787109375,
+          141.43731689453125
+        ],
+        "score": 0.3304622173309326,
+        "match": null
+      }
+    },
+    "wrong_association": {
+      "sequence": "MOT17-02-FRCNN",
+      "detector": "scratch",
+      "association": "last_box",
+      "ground_truth_match_iou": 0.5,
+      "before": {
+        "frame": 19,
+        "target_id": 2,
+        "ground_truth_bbox": [
+          1455.0,
+          411.0,
+          232.0,
+          406.0
+        ],
+        "visibility": 1.0,
+        "ground_truth_iou": 0.7374647571417988,
+        "track_id": 1,
+        "bbox": [
+          1452.2147216796875,
+          419.022216796875,
+          186.6927490234375,
+          381.9739990234375
+        ],
+        "score": 0.4027022123336792,
+        "match": {
+          "association_iou": 0.769945763253441,
+          "reference_bbox": [
+            1447.178466796875,
+            420.298095703125,
+            157.0103759765625,
+            370.74615478515625
+          ],
+          "previous_observation_frame": 16
+        }
+      },
+      "previous_owner": {
+        "frame": 16,
+        "target_id": 8,
+        "ground_truth_bbox": [
+          1549.0,
+          425.0,
+          187.0,
+          364.0
+        ],
+        "visibility": 0.54787,
+        "ground_truth_iou": 0.5415761258631352,
+        "track_id": 15,
+        "bbox": [
+          1448.4808349609375,
+          424.24786376953125,
+          261.21923828125,
+          376.830322265625
+        ],
+        "score": 0.46294450759887695,
+        "match": null
+      },
+      "after": {
+        "frame": 20,
+        "target_id": 2,
+        "ground_truth_bbox": [
+          1458.0,
+          411.0,
+          236.0,
+          408.0
+        ],
+        "visibility": 1.0,
+        "ground_truth_iou": 0.781767999132379,
+        "track_id": 15,
+        "bbox": [
+          1452.7587890625,
+          413.0731201171875,
+          296.6162109375,
+          399.09869384765625
+        ],
+        "score": 0.508334219455719,
+        "match": {
+          "association_iou": 0.8069196969392474,
+          "reference_bbox": [
+            1448.4808349609375,
+            424.24786376953125,
+            261.21923828125,
+            376.830322265625
+          ],
+          "previous_observation_frame": 16
+        }
+      },
+      "other_target_at_same_frame": {
+        "frame": 20,
+        "target_id": 8,
+        "ground_truth_bbox": [
+          1555.0,
+          438.0,
+          198.0,
+          362.0
+        ],
+        "visibility": 0.29648,
+        "ground_truth_iou": 0.5721366639103032,
+        "track_id": 6,
+        "bbox": [
+          1616.885009765625,
+          413.9344482421875,
+          164.7357177734375,
+          385.487548828125
+        ],
+        "score": 0.613360583782196,
+        "match": {
+          "association_iou": 0.5890768687179625,
+          "reference_bbox": [
+            1595.830810546875,
+            453.78424072265625,
+            141.891845703125,
+            344.9849853515625
+          ],
+          "previous_observation_frame": 19
+        }
+      }
+    }
+  }
+}
