@@ -33,4 +33,4 @@
 
 开发扫参关联与 TrackEval 共 **27.20 秒**，固定评估关联与 TrackEval 共 **37.11 秒**，含预测文本写入。报告的中位数和 P95 逐帧计入筛框、预测、匹配和 ID 更新，排除检测、缓存读写、诊断日志及回放。使用 TrackEval 1.3.0 默认 MOT17 行人预处理，误检、漏检和 ID 切换来自 CLEAR，IDF1 来自 Identity，HOTA/DetA/AssA 按默认定位阈值网格聚合。低分续接和低分建轨数在 TrackEval 清理之前统计。
 
-逐帧诊断用独立的 IoU 0.50 一对一匹配确认预测在该帧最可能对应哪个有效行人标注。逐例证据同时列出标注框 IoU 和预测关联 IoU。橙色虚线表示低分观测或低分候选，灰色点线表示标注框。14 秒并排演示只显示这两段案例的框和 ID，通过裁剪和慢放方便观察。 [逐帧证据](../results/low-score/cases.json) · [演示](../results/low-score/demo.svg)
+逐帧诊断用独立的 IoU 0.50 一对一匹配确认预测在该帧最可能对应哪个有效行人标注。逐例证据同时列出标注框 IoU 和预测关联 IoU。橙色虚线表示低分观测或低分候选，灰色点线表示标注框。14 秒并排演示只显示这两段案例的框和 ID，通过裁剪和慢放方便观察。 [逐帧证据](../results/low-score/cases.json) · [直接播放演示](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/demo.svg)

@@ -8,7 +8,7 @@
 
 ![低分框维持 ID 和关联到另一人的 14 秒并排演示](results/low-score/demo.svg)
 
-[直接打开演示](results/low-score/demo.svg) · [关联入口](perception.py) · [完整指标](results/low-score/evaluation.json) · [开发集选择](results/low-score/development.json) · [固定配置和哈希](results/low-score/frozen.json) · [复现](docs/low-score.md)
+[直接播放演示](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/demo.svg) · [关联入口](perception.py) · [完整指标](results/low-score/evaluation.json) · [开发集选择](results/low-score/development.json) · [固定配置和哈希](results/low-score/frozen.json) · [复现](docs/low-score.md)
 
 | 固定评估 | IDF1 | IDSW | HOTA | DetA | AssA | 误检 | 漏检 | 低分续接 / 建轨 | 关联中位数 / P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -16,7 +16,7 @@
 | B · 直接降阈值 | 26.85 | 1,973 | 25.37 | 26.47 | 25.20 | 16,474 | 63,761 | 14,448 / 2,051 | 1.93 / 4.22 ms |
 | C · 二阶段关联 | 30.10 | 1,065 | 27.68 | 25.94 | 30.28 | 10,889 | 65,671 | 8,791 / 0 | 1.57 / 3.47 ms |
 
-低分续接指匹配到了既有预测 ID，仍可能续错人。04 序列第 221 帧，置信度 **0.254** 的框以 **0.856** 的预测 IoU 接住 GT 71 的 ID 37，基线漏掉中间 7 帧并换了 ID。02 序列第 17 帧，置信度 **0.309** 的框以 **0.932** 的预测 IoU，把前一帧属于 GT 8 的 ID 15 接到 GT 2。 [并排逐帧证据](results/low-score/cases.json) · [指标图](results/low-score/comparison.svg)
+低分续接指匹配到了既有预测 ID，仍可能续错人。04 序列第 221 帧，置信度 **0.254** 的框以 **0.856** 的预测 IoU 接住 GT 71 的 ID 37，基线漏掉中间 7 帧并换了 ID。02 序列第 17 帧，置信度 **0.309** 的框以 **0.932** 的预测 IoU，把前一帧属于 GT 8 的 ID 15 接到 GT 2。 [并排逐帧证据](results/low-score/cases.json) · [指标图](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/comparison.svg)
 
 本项目沿用已有的卡尔曼框预测、IoU 门限与匈牙利分配，借鉴 BYTE 的高分优先和低分续接。两阶段均以几何 IoU 作相似度，使用相同的 0.30 门槛和现有 12 帧寿命窗口，检测器为自训 YOLO11n。论文的 ByteTrack 系统使用 YOLOX，在 MOT17 实验中保留丢失轨迹 30 帧。BYTE 上层方法也允许第一阶段使用外观特征。本轮的两阶段规则、诊断和演示由项目实现，Codex 协助开发、运行和核验。 [ByteTrack 论文第 3 节](https://arxiv.org/html/2110.06864v3#S3)
 
