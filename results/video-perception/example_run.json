@@ -1,0 +1,39 @@
+{
+  "source": "MOT17-11-FRCNN-raw.mp4",
+  "source_sha256": "315f28aedefb503d4b7405a36475481eefd7d3072ab9c27286716ed224736ec5",
+  "decoded_size": [
+    960,
+    540
+  ],
+  "reference_size": [
+    1920,
+    1080
+  ],
+  "frame_count": 120,
+  "fps": 30.0,
+  "origin": "onnx",
+  "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+  "imgsz": 640,
+  "device": "cpu",
+  "detector_code_sha256": "8117a1d19b03c10ed149110fd2ec414408132e02140b7743ea1f2dc8f5e64c5f",
+  "warmup": 12,
+  "provider": "CPUExecutionProvider",
+  "onnxruntime": "1.24.4",
+  "opencv": "5.1.0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "ort_intra_threads": 4,
+  "confidence_floor": 0.001,
+  "nms_iou": 0.7,
+  "maximum_detections": 300,
+  "cache_build_wall_seconds": 13.478319900000088,
+  "association": "kalman",
+  "threshold": 0.32,
+  "association_gate": 0.3,
+  "max_age_frames": 12,
+  "detections_cached": 31504,
+  "tracks_emitted": 596,
+  "detection_cache_sha256": "09dbdd00c2e562ca10bcdd873b3800e30595fbc3fbc5230e2fd4b549e76136c0",
+  "pipeline_wall_seconds_without_video_render": 13.997789900000043,
+  "median_association_ms": 1.7511500000182423,
+  "replay_seconds": 3.8211103999999523
+}
