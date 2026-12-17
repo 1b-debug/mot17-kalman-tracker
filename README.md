@@ -33,7 +33,7 @@ python demo_recovery.py
 
 ![低分框维持 ID 和关联到另一人的 14 秒并排演示](results/low-score/demo.svg)
 
-[直接播放演示](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/demo.svg) · [关联入口](perception.py) · [完整指标](results/low-score/evaluation.json) · [开发集选择](results/low-score/development.json) · [固定配置和哈希](results/low-score/frozen.json) · [复现](docs/low-score.md)
+[本地演示文件](results/low-score/demo.svg) · [直接播放演示](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/demo.svg) · [关联入口](perception.py) · [完整指标](results/low-score/evaluation.json) · [开发集选择](results/low-score/development.json) · [固定配置和哈希](results/low-score/frozen.json) · [复现](docs/low-score.md)
 
 | 固定评估 | IDF1 | IDSW | HOTA | DetA | AssA | 误检 | 漏检 | 低分续接 / 建轨 | 关联中位数 / P95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
