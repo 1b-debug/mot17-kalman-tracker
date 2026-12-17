@@ -57,7 +57,8 @@ def save_predictions(runs, sequence, output):
                     stream.write(f'{frame},{identifier},{rectangle},1,-1,-1,-1\n')
 
 
-def metrics(gt, output, lengths, *, include_hota=False, variants=VARIANTS, include_counts=False):
+def metrics(gt, output, lengths, *, include_hota=False, variants=VARIANTS, include_counts=False,
+            include_fragments=False):
     configuration = trackeval.datasets.MotChallenge2DBox.get_default_dataset_config()
     configuration.update({
         'GT_FOLDER': str(gt), 'TRACKERS_FOLDER': str(output / 'tracks'),
@@ -88,6 +89,8 @@ def metrics(gt, output, lengths, *, include_hota=False, variants=VARIANTS, inclu
                                                    for key in ('HOTA', 'DetA', 'AssA', 'LocA')})
             if include_counts:
                 summary[variant][sequence].update({key: int(value['CLEAR'][f'CLR_{key}']) for key in ('FP', 'FN')})
+            if include_fragments:
+                summary[variant][sequence]['Frag'] = int(value['CLEAR']['Frag'])
     return summary
 
 

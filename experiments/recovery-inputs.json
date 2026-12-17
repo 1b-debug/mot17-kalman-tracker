@@ -1,0 +1,23 @@
+{
+  "train/MOT17-02-FRCNN/det/det.txt": "1e46e773a7297b975291884266ca728f56347e700c44f10ad96f207e1f6995ae",
+  "train/MOT17-02-FRCNN/gt/gt.txt": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+  "train/MOT17-02-FRCNN/seqinfo.ini": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+  "train/MOT17-04-FRCNN/det/det.txt": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+  "train/MOT17-04-FRCNN/gt/gt.txt": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+  "train/MOT17-04-FRCNN/seqinfo.ini": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+  "train/MOT17-05-FRCNN/det/det.txt": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+  "train/MOT17-05-FRCNN/gt/gt.txt": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+  "train/MOT17-05-FRCNN/seqinfo.ini": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+  "train/MOT17-09-FRCNN/det/det.txt": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+  "train/MOT17-09-FRCNN/gt/gt.txt": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+  "train/MOT17-09-FRCNN/seqinfo.ini": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+  "train/MOT17-10-FRCNN/det/det.txt": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+  "train/MOT17-10-FRCNN/gt/gt.txt": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+  "train/MOT17-10-FRCNN/seqinfo.ini": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+  "train/MOT17-11-FRCNN/det/det.txt": "0559214506fe189b4ebe81e38538c4fdc04cd0cde6b28d9ab6c8c94fb04b8b65",
+  "train/MOT17-11-FRCNN/gt/gt.txt": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+  "train/MOT17-11-FRCNN/seqinfo.ini": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+  "train/MOT17-13-FRCNN/det/det.txt": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+  "train/MOT17-13-FRCNN/gt/gt.txt": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+  "train/MOT17-13-FRCNN/seqinfo.ini": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af"
+}
