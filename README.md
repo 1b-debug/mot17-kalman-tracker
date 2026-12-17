@@ -1,5 +1,17 @@
 # 离线视频行人感知
 
+[English](README.en.md) · [实验与复现](docs/recovery.md) · [逐序列结果](results/recovery/summary.json) · [代码](recovery.py)
+
+## 行人重现时，最后一次看到的框能接回原 ID 吗？
+
+在 MOT17 五段共 3,954 帧上复评。冻结公共 Faster R-CNN 框，先按卡尔曼预测框关联，再让未匹配的休眠轨迹用最后观测框重试。287 个低可见度缺口中，恢复原 ID 从 **65 增至 69**，错接从 97 降至 96。合并 HOTA 从 **46.190 到 46.206**，按未舍入值提高 0.0154 点，低于预先约定的 0.20 点。
+
+![三个缺口中基线和末框重连的身份变化](results/recovery/timeline.svg)
+
+13 序列 GT 72 从第 160 帧到第 162 帧，基线把 GT 73 用过的 ID 119 接给 GT 72，重连组保留 ID 115。中间帧可见度为 1.00，说明检测中断也会发生在可见目标上。两组各自编号。10 序列 GT 39 则出现相反效果，重连组发生换号。
+
+用 Python 3.11 运行 `python report_recovery.py` 可核对公开计数与主判据。历史实验使用另一组检测器，指标分开解释。[冻结协议](experiments/recovery.md) · [来源和许可](LICENSE.md)
+
 把 [COCO 自训 YOLO11n](https://github.com/1b-debug/coco2017-scratch-detector) 和 MOT17 目标跟踪接起来。从视频或图像序列生成带置信度的检测框、带 ID 的轨迹和可播放的回放，并把检测缓存冻结下来，方便单独比较关联方法。
 
 ## 低分框能否维持原轨迹 ID

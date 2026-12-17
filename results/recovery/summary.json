@@ -1,0 +1,2352 @@
+{
+  "dev": {
+    "manifest": {
+      "utc": "2026-12-17T00:21:13.866465+00:00",
+      "split": "dev",
+      "commit": "0313c5c551aca9097c7de70024153b6a7b67e02a",
+      "sources": {
+        "study_recovery.py": "52b2a77197885112ed17166e073dcff45cd5f66cbdfa506e9d9b5836656ec589",
+        "run_tracking.py": "ad079342ff40d0a7ea5b8eea05a5097021d3dcbab5ebab74752ac49fb91790f6",
+        "tracker.py": "bbc4a79cb12e0f151d2a454aaa2fcc305006790563ce68e15cf7aa919bd599fb",
+        "recovery.py": "6ea6817c39eae58ec65af0c14fd81f9739372cdcae7d46da4bbfc22a0daadcfe",
+        "lifecycle.py": "07f0885ce683f12b58dfaa187633a7d5abde9d2b2fb9ea6209f194717c7fc2eb",
+        "experiments/recovery-inputs.json": "a8042fe0de99c50a84d0db3cac56013555849aca0fd90125466f0e2def816f19",
+        "requirements-recovery.txt": "51ceef0883d21ff3b020febb72edccd86160ad68d841a3d15cf3f8790c493e26",
+        "experiments/recovery.md": "51e987099605011dc57b652620b8ffef5e39100ca8bbfd133f717aa215ca62b6"
+      },
+      "inputs": {
+        "train/MOT17-02-FRCNN/det/det.txt": "1e46e773a7297b975291884266ca728f56347e700c44f10ad96f207e1f6995ae",
+        "train/MOT17-02-FRCNN/gt/gt.txt": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+        "train/MOT17-02-FRCNN/seqinfo.ini": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+        "train/MOT17-04-FRCNN/det/det.txt": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+        "train/MOT17-04-FRCNN/gt/gt.txt": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+        "train/MOT17-04-FRCNN/seqinfo.ini": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+        "train/MOT17-05-FRCNN/det/det.txt": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+        "train/MOT17-05-FRCNN/gt/gt.txt": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+        "train/MOT17-05-FRCNN/seqinfo.ini": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+        "train/MOT17-09-FRCNN/det/det.txt": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+        "train/MOT17-09-FRCNN/gt/gt.txt": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+        "train/MOT17-09-FRCNN/seqinfo.ini": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+        "train/MOT17-10-FRCNN/det/det.txt": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+        "train/MOT17-10-FRCNN/gt/gt.txt": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+        "train/MOT17-10-FRCNN/seqinfo.ini": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+        "train/MOT17-11-FRCNN/det/det.txt": "0559214506fe189b4ebe81e38538c4fdc04cd0cde6b28d9ab6c8c94fb04b8b65",
+        "train/MOT17-11-FRCNN/gt/gt.txt": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+        "train/MOT17-11-FRCNN/seqinfo.ini": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+        "train/MOT17-13-FRCNN/det/det.txt": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+        "train/MOT17-13-FRCNN/gt/gt.txt": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+        "train/MOT17-13-FRCNN/seqinfo.ini": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af"
+      },
+      "run_id": "dev-0313c5c",
+      "cpu": "",
+      "python": "3.11.7",
+      "system": "Windows",
+      "dirty": [],
+      "command": "python study_recovery.py dev DATA OUTPUT",
+      "seed": null
+    },
+    "status": {
+      "finished": "2026-12-17T00:21:24.908063+00:00",
+      "files": {
+        "diagnostics.json": "40af9f6e9bdddcc7f36d295a49decdbe89cd89c3d6f4c5707283bad4928c412e",
+        "manifest.json": "abdcddaac48a85b3244ea901134611f6363e36fc87072afb75d8640cb9edfb41",
+        "MOT17-05-FRCNN-age.csv": "1e5154d3713f6a4cc054f69a3699c1a0c94c6171a33406ae25e2f51395e2bde7",
+        "MOT17-05-FRCNN-base.csv": "372623e595a727a33eaea721dce1a461af102f96923c626b57424555ca0109f7",
+        "MOT17-05-FRCNN-confirm.csv": "2a21e2143490393b3cbc9322bdad2f1a36dadff71da6e1ab1807dbaa6e50e161",
+        "MOT17-05-FRCNN-joint.csv": "fe00324b3284048c126e30f63b32b3b82a0da1f731387041c553c624184774df",
+        "MOT17-05-FRCNN-priority.csv": "de88a9432434157edc1c024a0014e222cf80f2dfbd6bdec1ade9eb7f2af5f35c",
+        "MOT17-05-FRCNN-relink.csv": "68abed2b6fd9896b2b079152c7eb317295c4f232507b3279863d2c57b4fa82e0",
+        "MOT17-09-FRCNN-age.csv": "613666e920cf86bbfce925efc256cc8179ba8d8a38c1d38788ea0bb7a90b166c",
+        "MOT17-09-FRCNN-base.csv": "1d24d198ca90b5ec249c12150a6c0302edff508339881971b490f536b02a1462",
+        "MOT17-09-FRCNN-confirm.csv": "942d8c31c3a8a268e9f195a6ca274207e69d628cdf27b74873ccfd2465fc1a65",
+        "MOT17-09-FRCNN-joint.csv": "c2075715d18d478651aae3c89ddbf7729663daeb83a23640220de77f66497fb5",
+        "MOT17-09-FRCNN-priority.csv": "1cbefbfde8a837df5dd62be0248e2d6398e88fe75b00c654f860a2f8b61b79f4",
+        "MOT17-09-FRCNN-relink.csv": "9bfedd1fde1487fca7b0b2897def368a3af2e963a2884a8abffd6cdf8783e1c1",
+        "scores.json": "82154e91906c5f45ed08d5d319aaed4c062e80fea10e8cc08140340cb2d5dd13",
+        "tracks/age/data/MOT17-05-FRCNN.txt": "e0256b1f89436b0b4abf3eb4e2b8b0d8aba270ecb9a1da85b0d7d376537f5aeb",
+        "tracks/age/data/MOT17-09-FRCNN.txt": "ab0994530ab203fdd4af6a715b646b736b6159d3e691f2d581df3c29012c5714",
+        "tracks/base/data/MOT17-05-FRCNN.txt": "3ffb96c1a805c893424c10774d57a8eea2248c5da4047c51bf018b12f6d26df2",
+        "tracks/base/data/MOT17-09-FRCNN.txt": "5bcde00208a9f7a1ca79f2ab55dfaa47ca7e368ce36d55a8046d4bbc671a063d",
+        "tracks/confirm/data/MOT17-05-FRCNN.txt": "d5dbc3a7ada8f035cccca260f8218968d6ae1ff48db4cce749cc30b0088197b7",
+        "tracks/confirm/data/MOT17-09-FRCNN.txt": "38ec021d9ee8ec122e39658360aa779ff6466ae290786f55e8a79a9e409adebb",
+        "tracks/joint/data/MOT17-05-FRCNN.txt": "b96b5dcb354ab3cfb5fd33bae76826741c788aa015924e572ecfeb608518e786",
+        "tracks/joint/data/MOT17-09-FRCNN.txt": "ad9dc90c43f94e2e69dfe478f650f310a63b506d1cc8c3687f8ec74cfaa4d0f7",
+        "tracks/priority/data/MOT17-05-FRCNN.txt": "096986e0e06c51a200c3b9aa8f76e7ccf496907da8594b1a36741cfe561a1a8b",
+        "tracks/priority/data/MOT17-09-FRCNN.txt": "173d3bcee3d068655384ceda87c55eb81f8ca45670a711e59354c4df352f8189",
+        "tracks/relink/data/MOT17-05-FRCNN.txt": "0f80c446850752dafafc434c9007e7e4054f0f4b0b91d512e45b3ae7de3266b7",
+        "tracks/relink/data/MOT17-09-FRCNN.txt": "5bcde00208a9f7a1ca79f2ab55dfaa47ca7e368ce36d55a8046d4bbc671a063d"
+      }
+    },
+    "scores": {
+      "base": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.5701729244291583,
+          "IDSW": 47,
+          "HOTA": 0.4557261559312596,
+          "DetA": 0.421238224390035,
+          "AssA": 0.493817638832723,
+          "LocA": 0.8618577866177568,
+          "FP": 58,
+          "FN": 3425,
+          "Frag": 84
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5657274156488088,
+          "IDSW": 31,
+          "HOTA": 0.47324590064413347,
+          "DetA": 0.5050905049425914,
+          "AssA": 0.44349157976334325,
+          "LocA": 0.9222429158346719,
+          "FP": 12,
+          "FN": 2393,
+          "Frag": 42
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5682109308283518,
+          "IDSW": 78,
+          "HOTA": 0.4646161293835225,
+          "DetA": 0.4562198490314721,
+          "AssA": 0.47375003714876646,
+          "LocA": 0.8899183210450737,
+          "FP": 70,
+          "FN": 5818,
+          "Frag": 126
+        }
+      },
+      "age": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.5615744721505684,
+          "IDSW": 47,
+          "HOTA": 0.4511795306016055,
+          "DetA": 0.4187614038559057,
+          "AssA": 0.4867991923007704,
+          "LocA": 0.8618182027285776,
+          "FP": 58,
+          "FN": 3425,
+          "Frag": 84
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5744346353851736,
+          "IDSW": 28,
+          "HOTA": 0.47790492399240136,
+          "DetA": 0.5052116902854623,
+          "AssA": 0.4521459326798769,
+          "LocA": 0.9222414386196797,
+          "FP": 12,
+          "FN": 2393,
+          "Frag": 42
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5672502134927413,
+          "IDSW": 75,
+          "HOTA": 0.4640956303387055,
+          "DetA": 0.4548443969243315,
+          "AssA": 0.47411209254338355,
+          "LocA": 0.8899568740956665,
+          "FP": 70,
+          "FN": 5818,
+          "Frag": 126
+        }
+      },
+      "confirm": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.56104398260029,
+          "IDSW": 45,
+          "HOTA": 0.44693045070345194,
+          "DetA": 0.408518643655579,
+          "AssA": 0.4896691505213579,
+          "LocA": 0.8631423310509406,
+          "FP": 50,
+          "FN": 3539,
+          "Frag": 81
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5635103926096998,
+          "IDSW": 29,
+          "HOTA": 0.4700909375729971,
+          "DetA": 0.4992319052700005,
+          "AssA": 0.4427268703908221,
+          "LocA": 0.9232590365326271,
+          "FP": 9,
+          "FN": 2432,
+          "Frag": 40
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5621365496446263,
+          "IDSW": 74,
+          "HOTA": 0.45829126754266464,
+          "DetA": 0.44653251762086366,
+          "AssA": 0.47089931999642315,
+          "LocA": 0.8913711028983441,
+          "FP": 59,
+          "FN": 5971,
+          "Frag": 121
+        }
+      },
+      "priority": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.591191363332378,
+          "IDSW": 42,
+          "HOTA": 0.4695917692431908,
+          "DetA": 0.42212417009626835,
+          "AssA": 0.5230414885192279,
+          "LocA": 0.8624468411748547,
+          "FP": 58,
+          "FN": 3425,
+          "Frag": 82
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5698391583020922,
+          "IDSW": 28,
+          "HOTA": 0.47868153728098145,
+          "DetA": 0.5058362567894573,
+          "AssA": 0.45305739925222244,
+          "LocA": 0.9223013699773243,
+          "FP": 12,
+          "FN": 2393,
+          "Frag": 42
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5817677198975235,
+          "IDSW": 70,
+          "HOTA": 0.47485260769982635,
+          "DetA": 0.45706249341585226,
+          "AssA": 0.4938010815477263,
+          "LocA": 0.890262002068653,
+          "FP": 70,
+          "FN": 5818,
+          "Frag": 124
+        }
+      },
+      "relink": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.5648227763447023,
+          "IDSW": 49,
+          "HOTA": 0.4538208520595166,
+          "DetA": 0.4211617109937117,
+          "AssA": 0.4898089864739402,
+          "LocA": 0.8618341919824347,
+          "FP": 58,
+          "FN": 3425,
+          "Frag": 84
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5657274156488088,
+          "IDSW": 31,
+          "HOTA": 0.47324590064413347,
+          "DetA": 0.5050905049425914,
+          "AssA": 0.44349157976334325,
+          "LocA": 0.9222429158346719,
+          "FP": 12,
+          "FN": 2393,
+          "Frag": 42
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5652220324508966,
+          "IDSW": 80,
+          "HOTA": 0.4635372553989968,
+          "DetA": 0.4561755437957248,
+          "AssA": 0.47161529164921207,
+          "LocA": 0.8899071698117353,
+          "FP": 70,
+          "FN": 5818,
+          "Frag": 126
+        }
+      },
+      "joint": {
+        "MOT17-05-FRCNN": {
+          "IDF1": 0.5628499710368797,
+          "IDSW": 39,
+          "HOTA": 0.4523112056097962,
+          "DetA": 0.4080031801520677,
+          "AssA": 0.5019584014651471,
+          "LocA": 0.8632690210185995,
+          "FP": 53,
+          "FN": 3529,
+          "Frag": 81
+        },
+        "MOT17-09-FRCNN": {
+          "IDF1": 0.5665694849368319,
+          "IDSW": 25,
+          "HOTA": 0.4733647830604041,
+          "DetA": 0.5006279049387196,
+          "AssA": 0.44764759673081184,
+          "LocA": 0.9231873871668244,
+          "FP": 9,
+          "FN": 2427,
+          "Frag": 41
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5644970414201184,
+          "IDSW": 64,
+          "HOTA": 0.46276947313148464,
+          "DetA": 0.44682091734335144,
+          "AssA": 0.4797239675310991,
+          "LocA": 0.8914375807518734,
+          "FP": 62,
+          "FN": 5956,
+          "Frag": 122
+        }
+      }
+    },
+    "gaps": {
+      "MOT17-05-FRCNN": {
+        "all": {
+          "n": 76,
+          "outcomes": {
+            "base": {
+              "same": 43,
+              "changed": 22,
+              "transfer": 11,
+              "suppressed": 0,
+              "same_rate": 0.5657894736842105
+            },
+            "age": {
+              "same": 44,
+              "changed": 20,
+              "transfer": 12,
+              "suppressed": 0,
+              "same_rate": 0.5789473684210527
+            },
+            "confirm": {
+              "same": 41,
+              "changed": 3,
+              "transfer": 10,
+              "suppressed": 22,
+              "same_rate": 0.5394736842105263
+            },
+            "priority": {
+              "same": 40,
+              "changed": 22,
+              "transfer": 14,
+              "suppressed": 0,
+              "same_rate": 0.5263157894736842
+            },
+            "relink": {
+              "same": 43,
+              "changed": 20,
+              "transfer": 13,
+              "suppressed": 0,
+              "same_rate": 0.5657894736842105
+            },
+            "joint": {
+              "same": 41,
+              "changed": 2,
+              "transfer": 15,
+              "suppressed": 18,
+              "same_rate": 0.5394736842105263
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 62,
+          "outcomes": {
+            "base": {
+              "same": 33,
+              "changed": 20,
+              "transfer": 9,
+              "suppressed": 0,
+              "same_rate": 0.532258064516129
+            },
+            "age": {
+              "same": 34,
+              "changed": 18,
+              "transfer": 10,
+              "suppressed": 0,
+              "same_rate": 0.5483870967741935
+            },
+            "confirm": {
+              "same": 32,
+              "changed": 1,
+              "transfer": 8,
+              "suppressed": 21,
+              "same_rate": 0.5161290322580645
+            },
+            "priority": {
+              "same": 30,
+              "changed": 20,
+              "transfer": 12,
+              "suppressed": 0,
+              "same_rate": 0.4838709677419355
+            },
+            "relink": {
+              "same": 33,
+              "changed": 19,
+              "transfer": 10,
+              "suppressed": 0,
+              "same_rate": 0.532258064516129
+            },
+            "joint": {
+              "same": 31,
+              "changed": 2,
+              "transfer": 13,
+              "suppressed": 16,
+              "same_rate": 0.5
+            }
+          }
+        }
+      },
+      "MOT17-09-FRCNN": {
+        "all": {
+          "n": 31,
+          "outcomes": {
+            "base": {
+              "same": 13,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.41935483870967744
+            },
+            "age": {
+              "same": 16,
+              "changed": 11,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.5161290322580645
+            },
+            "confirm": {
+              "same": 13,
+              "changed": 1,
+              "transfer": 4,
+              "suppressed": 13,
+              "same_rate": 0.41935483870967744
+            },
+            "priority": {
+              "same": 13,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.41935483870967744
+            },
+            "relink": {
+              "same": 13,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.41935483870967744
+            },
+            "joint": {
+              "same": 15,
+              "changed": 0,
+              "transfer": 7,
+              "suppressed": 9,
+              "same_rate": 0.4838709677419355
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 22,
+          "outcomes": {
+            "base": {
+              "same": 4,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.18181818181818182
+            },
+            "age": {
+              "same": 7,
+              "changed": 11,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.3181818181818182
+            },
+            "confirm": {
+              "same": 4,
+              "changed": 1,
+              "transfer": 4,
+              "suppressed": 13,
+              "same_rate": 0.18181818181818182
+            },
+            "priority": {
+              "same": 4,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.18181818181818182
+            },
+            "relink": {
+              "same": 4,
+              "changed": 14,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.18181818181818182
+            },
+            "joint": {
+              "same": 6,
+              "changed": 0,
+              "transfer": 7,
+              "suppressed": 9,
+              "same_rate": 0.2727272727272727
+            }
+          }
+        }
+      },
+      "COMBINED_SEQ": {
+        "all": {
+          "n": 107,
+          "outcomes": {
+            "base": {
+              "same": 56,
+              "changed": 36,
+              "transfer": 15,
+              "suppressed": 0,
+              "same_rate": 0.5233644859813084
+            },
+            "age": {
+              "same": 60,
+              "changed": 31,
+              "transfer": 16,
+              "suppressed": 0,
+              "same_rate": 0.5607476635514018
+            },
+            "confirm": {
+              "same": 54,
+              "changed": 4,
+              "transfer": 14,
+              "suppressed": 35,
+              "same_rate": 0.5046728971962616
+            },
+            "priority": {
+              "same": 53,
+              "changed": 36,
+              "transfer": 18,
+              "suppressed": 0,
+              "same_rate": 0.4953271028037383
+            },
+            "relink": {
+              "same": 56,
+              "changed": 34,
+              "transfer": 17,
+              "suppressed": 0,
+              "same_rate": 0.5233644859813084
+            },
+            "joint": {
+              "same": 56,
+              "changed": 2,
+              "transfer": 22,
+              "suppressed": 27,
+              "same_rate": 0.5233644859813084
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 84,
+          "outcomes": {
+            "base": {
+              "same": 37,
+              "changed": 34,
+              "transfer": 13,
+              "suppressed": 0,
+              "same_rate": 0.44047619047619047
+            },
+            "age": {
+              "same": 41,
+              "changed": 29,
+              "transfer": 14,
+              "suppressed": 0,
+              "same_rate": 0.4880952380952381
+            },
+            "confirm": {
+              "same": 36,
+              "changed": 2,
+              "transfer": 12,
+              "suppressed": 34,
+              "same_rate": 0.42857142857142855
+            },
+            "priority": {
+              "same": 34,
+              "changed": 34,
+              "transfer": 16,
+              "suppressed": 0,
+              "same_rate": 0.40476190476190477
+            },
+            "relink": {
+              "same": 37,
+              "changed": 33,
+              "transfer": 14,
+              "suppressed": 0,
+              "same_rate": 0.44047619047619047
+            },
+            "joint": {
+              "same": 37,
+              "changed": 2,
+              "transfer": 20,
+              "suppressed": 25,
+              "same_rate": 0.44047619047619047
+            }
+          }
+        }
+      }
+    },
+    "timings": {
+      "MOT17-05-FRCNN": {
+        "frame_rate": 14,
+        "length": 837,
+        "timing": {
+          "base": {
+            "first_ms": 0.5787000000054832,
+            "p50_p95_ms": [
+              0.43620000002420056,
+              0.7511100000272107
+            ]
+          },
+          "age": {
+            "first_ms": 0.34279999999853317,
+            "p50_p95_ms": [
+              0.48029999999243955,
+              0.8140400000002046
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.32570000001896915,
+            "p50_p95_ms": [
+              0.4306999999812433,
+              0.6910899999866159
+            ]
+          },
+          "priority": {
+            "first_ms": 0.3616999999849213,
+            "p50_p95_ms": [
+              0.44150000002218803,
+              0.7085300000142069
+            ]
+          },
+          "relink": {
+            "first_ms": 0.38260000002310335,
+            "p50_p95_ms": [
+              0.4774999999881402,
+              0.7793500000218501
+            ]
+          },
+          "joint": {
+            "first_ms": 0.39859999998270723,
+            "p50_p95_ms": [
+              0.5403999999771258,
+              0.8489100000247162
+            ]
+          }
+        }
+      },
+      "MOT17-09-FRCNN": {
+        "frame_rate": 30,
+        "length": 525,
+        "timing": {
+          "base": {
+            "first_ms": 0.34099999999170905,
+            "p50_p95_ms": [
+              0.49119999999902575,
+              0.7690900000000053
+            ]
+          },
+          "age": {
+            "first_ms": 0.351599999987684,
+            "p50_p95_ms": [
+              0.5198000000063985,
+              0.8218899999860696
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.35900000000310683,
+            "p50_p95_ms": [
+              0.4895000000146865,
+              0.7376099999873984
+            ]
+          },
+          "priority": {
+            "first_ms": 0.37350000002334127,
+            "p50_p95_ms": [
+              0.4891000000384338,
+              0.7543300000236285
+            ]
+          },
+          "relink": {
+            "first_ms": 0.4190999999877931,
+            "p50_p95_ms": [
+              0.5320000000210712,
+              0.7833000000232457
+            ]
+          },
+          "joint": {
+            "first_ms": 0.4154000000085034,
+            "p50_p95_ms": [
+              0.565199999982724,
+              0.8601500000338543
+            ]
+          }
+        }
+      }
+    },
+    "cases": {
+      "wrong_owner": {
+        "gt": 117,
+        "before": 38,
+        "after": 50,
+        "first": 3,
+        "last": 2,
+        "min_visibility": 0.0,
+        "occluded": true,
+        "base": {
+          "before_id": 9,
+          "after_id": 10,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "age": {
+          "before_id": 9,
+          "after_id": 6,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "confirm": {
+          "before_id": 9,
+          "after_id": 10,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "priority": {
+          "before_id": 9,
+          "after_id": 10,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "relink": {
+          "before_id": 9,
+          "after_id": 10,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "joint": {
+          "before_id": 9,
+          "after_id": 6,
+          "previous_gt": 14,
+          "outcome": "transfer"
+        },
+        "sequence": "MOT17-05-FRCNN"
+      },
+      "gain": {
+        "gt": 145,
+        "before": 376,
+        "after": 379,
+        "first": 6,
+        "last": 5,
+        "min_visibility": 0.66667,
+        "occluded": false,
+        "base": {
+          "before_id": 57,
+          "after_id": 59,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "age": {
+          "before_id": 55,
+          "after_id": 57,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "confirm": {
+          "before_id": 57,
+          "after_id": 59,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "priority": {
+          "before_id": 56,
+          "after_id": 58,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "relink": {
+          "before_id": 53,
+          "after_id": 53,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "joint": {
+          "before_id": 48,
+          "after_id": 48,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "sequence": "MOT17-05-FRCNN"
+      },
+      "loss": {
+        "gt": 145,
+        "before": 383,
+        "after": 386,
+        "first": 7,
+        "last": 7,
+        "min_visibility": 0.76923,
+        "occluded": false,
+        "base": {
+          "before_id": 61,
+          "after_id": 61,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "age": {
+          "before_id": 59,
+          "after_id": 59,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "confirm": {
+          "before_id": 61,
+          "after_id": 61,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "priority": {
+          "before_id": 60,
+          "after_id": 60,
+          "previous_gt": 145,
+          "outcome": "same"
+        },
+        "relink": {
+          "before_id": 52,
+          "after_id": 58,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "joint": {
+          "before_id": 48,
+          "after_id": 0,
+          "previous_gt": null,
+          "outcome": "suppressed"
+        },
+        "sequence": "MOT17-05-FRCNN"
+      }
+    }
+  },
+  "eval": {
+    "manifest": {
+      "utc": "2026-12-17T00:21:30.396062+00:00",
+      "split": "eval",
+      "commit": "0313c5c551aca9097c7de70024153b6a7b67e02a",
+      "sources": {
+        "study_recovery.py": "52b2a77197885112ed17166e073dcff45cd5f66cbdfa506e9d9b5836656ec589",
+        "run_tracking.py": "ad079342ff40d0a7ea5b8eea05a5097021d3dcbab5ebab74752ac49fb91790f6",
+        "tracker.py": "bbc4a79cb12e0f151d2a454aaa2fcc305006790563ce68e15cf7aa919bd599fb",
+        "recovery.py": "6ea6817c39eae58ec65af0c14fd81f9739372cdcae7d46da4bbfc22a0daadcfe",
+        "lifecycle.py": "07f0885ce683f12b58dfaa187633a7d5abde9d2b2fb9ea6209f194717c7fc2eb",
+        "experiments/recovery-inputs.json": "a8042fe0de99c50a84d0db3cac56013555849aca0fd90125466f0e2def816f19",
+        "requirements-recovery.txt": "51ceef0883d21ff3b020febb72edccd86160ad68d841a3d15cf3f8790c493e26",
+        "experiments/recovery.md": "51e987099605011dc57b652620b8ffef5e39100ca8bbfd133f717aa215ca62b6"
+      },
+      "inputs": {
+        "train/MOT17-02-FRCNN/det/det.txt": "1e46e773a7297b975291884266ca728f56347e700c44f10ad96f207e1f6995ae",
+        "train/MOT17-02-FRCNN/gt/gt.txt": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+        "train/MOT17-02-FRCNN/seqinfo.ini": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+        "train/MOT17-04-FRCNN/det/det.txt": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+        "train/MOT17-04-FRCNN/gt/gt.txt": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+        "train/MOT17-04-FRCNN/seqinfo.ini": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+        "train/MOT17-05-FRCNN/det/det.txt": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+        "train/MOT17-05-FRCNN/gt/gt.txt": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+        "train/MOT17-05-FRCNN/seqinfo.ini": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+        "train/MOT17-09-FRCNN/det/det.txt": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+        "train/MOT17-09-FRCNN/gt/gt.txt": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+        "train/MOT17-09-FRCNN/seqinfo.ini": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+        "train/MOT17-10-FRCNN/det/det.txt": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+        "train/MOT17-10-FRCNN/gt/gt.txt": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+        "train/MOT17-10-FRCNN/seqinfo.ini": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+        "train/MOT17-11-FRCNN/det/det.txt": "0559214506fe189b4ebe81e38538c4fdc04cd0cde6b28d9ab6c8c94fb04b8b65",
+        "train/MOT17-11-FRCNN/gt/gt.txt": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+        "train/MOT17-11-FRCNN/seqinfo.ini": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+        "train/MOT17-13-FRCNN/det/det.txt": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+        "train/MOT17-13-FRCNN/gt/gt.txt": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+        "train/MOT17-13-FRCNN/seqinfo.ini": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af"
+      },
+      "run_id": "eval-0313c5c",
+      "cpu": "",
+      "python": "3.11.7",
+      "system": "Windows",
+      "dirty": [],
+      "command": "python study_recovery.py eval DATA OUTPUT",
+      "seed": null
+    },
+    "status": {
+      "finished": "2026-12-17T00:22:33.322546+00:00",
+      "files": {
+        "diagnostics.json": "85dfa28a30fc3ae7c94a41b385ac2293551659a191c82125643d3f04deb98134",
+        "manifest.json": "b0989dbbdec7cefbfc0016c665778b9932d541b690b3712d3628e489f9efa35c",
+        "MOT17-02-FRCNN-age.csv": "5999783919adbc351450cb97cbaf08b471f9c15260af9eaff727dd9d4587a188",
+        "MOT17-02-FRCNN-base.csv": "814b1b5d60f84f578bd731c41712f13bb70b7482b015bf09f3d3f16600b40b81",
+        "MOT17-02-FRCNN-confirm.csv": "d8da36cb9c5feb8fe4b1d35e5b5b07517161d9899d18b37424f9974bae114b1c",
+        "MOT17-02-FRCNN-joint.csv": "37ee369d658454bb13ebbc2c129170e54d9d51c7c9a0895a0c28699cff18de08",
+        "MOT17-02-FRCNN-priority.csv": "af9ca9ca4be23a542fd1a2108ad9994b3a1cc85111ae345e711f0e7b51262898",
+        "MOT17-02-FRCNN-relink.csv": "48fb244435faf6b61498d6e94bffc61d4adba042414ea2c1377160f49ac82416",
+        "MOT17-04-FRCNN-age.csv": "b5a88364ce64879b032a6ab7a50824be5390cd972903c80c6b4e9309dab9ff38",
+        "MOT17-04-FRCNN-base.csv": "d8ee586016140b180f61754647d9fba8e0fbd552e4c0e0099156ed2c1b98a979",
+        "MOT17-04-FRCNN-confirm.csv": "974556ceb0cd1fc809d0b1a6736b1427b2810ee5cbb684150a2fdc858d3e405a",
+        "MOT17-04-FRCNN-joint.csv": "79796428819d33ba6a29ac3fd403ba6f7899041e91335a95f63d3b9a8b929687",
+        "MOT17-04-FRCNN-priority.csv": "e8d5e0620668931962cd156e79653ac25495576a217aaaf9e9b33a76087f41e6",
+        "MOT17-04-FRCNN-relink.csv": "2f8a26a1e1788028ad3589c6ef92bb116dd57b86522fe153284aacf08df02488",
+        "MOT17-10-FRCNN-age.csv": "a2887d851a64a870c98d2fce6f32b2c619fa49fbb1b0d32150eddb93a07201ca",
+        "MOT17-10-FRCNN-base.csv": "80b51f74ff849685f35b3ea38b294da5fb0223a05e531895d9458acb9a4c15a4",
+        "MOT17-10-FRCNN-confirm.csv": "4fe935d4e7c4b48ff4dfced9e4bd13e36c770dd4d89c8888a93281e4dc58cbf4",
+        "MOT17-10-FRCNN-joint.csv": "c922c632bc31111685be381e16ec0d88c39662d8af40f3b5a94470e777b98b93",
+        "MOT17-10-FRCNN-priority.csv": "ed7b94cebcb8fe5303b9d55a13cc8718fe1fcc337d667d5ce4a47cfa4c75d325",
+        "MOT17-10-FRCNN-relink.csv": "5c24cbe81dcd4270ae3f5633ba93b26164129b2e7ec9cdadc74036bcb85d733a",
+        "MOT17-11-FRCNN-age.csv": "520c1794b57fc1192fcd3062b420a53f39d20f85ecd2078239e2b5bd4ee01c25",
+        "MOT17-11-FRCNN-base.csv": "daaf4c87bdfb866180318736fff53c2725ec00fd95f12596403132e861ccc63a",
+        "MOT17-11-FRCNN-confirm.csv": "042c082d9e45faf39b2283ec6b1c2c4659077c6dc0a885c2d59063a8a2d4c181",
+        "MOT17-11-FRCNN-joint.csv": "65964585b023a17a815d89155f26b445d259c6e0ed2c0e7dfe956631ec46ea54",
+        "MOT17-11-FRCNN-priority.csv": "c594b0a51f46d5040adc170a17f276e84c65f490eaa4dcd8436def6ab7bf6aa6",
+        "MOT17-11-FRCNN-relink.csv": "22ef765a590837c5c4e3d5437abe6d7847ce96f740f7925afb7a9ae7a49a253d",
+        "MOT17-13-FRCNN-age.csv": "aed63cc22f8237f9b5e3194baec7c5e67a7984ef28d5e17330a952f0e3e19b09",
+        "MOT17-13-FRCNN-base.csv": "9384426ca170a9ec663076077ae522f86900193c96e91ad7187119cd70b92019",
+        "MOT17-13-FRCNN-confirm.csv": "45e0819a947278cb1fda57d762ff683278f6b252b909654690a4afc6d02c5e33",
+        "MOT17-13-FRCNN-joint.csv": "75ed6346ec89cb3e416bfbcf212cc2f1d71b1cb6eef03f354f9e7e80ad86f2e8",
+        "MOT17-13-FRCNN-priority.csv": "8c70eaa04288ece982d284bfcd10f7c7b5254c1bac0c3ccd9def84c3fe315904",
+        "MOT17-13-FRCNN-relink.csv": "749dc2987f4be16ef881ffff589539494f262b1f494ea441d3d2de5d73fbe635",
+        "scores.json": "a5e6187afe10c15e68e0355efb2e563e27fdac88650e6171e1380066757fe0dd",
+        "tracks/age/data/MOT17-02-FRCNN.txt": "831d97a13592e82fa6e3e49cb63d14025b3c85083944ac0ce1501c3fe9a03d8d",
+        "tracks/age/data/MOT17-04-FRCNN.txt": "af86d956ca939936f4e6cc27d9a3f78d9886b3d86d24bb83ad16d2e8b0d26d27",
+        "tracks/age/data/MOT17-10-FRCNN.txt": "e9448ecb9a0adc06364fd534ecf3b4bf3079f3a244aa960de7e13326011e9d00",
+        "tracks/age/data/MOT17-11-FRCNN.txt": "2da8a49625a1185bc74100b1c6264c019436f894de217227707bb754d570f6ab",
+        "tracks/age/data/MOT17-13-FRCNN.txt": "638604be55b6b827eb83e05beff99b07dfc9e1c53a90474423162db7c3cd388b",
+        "tracks/base/data/MOT17-02-FRCNN.txt": "67799cb3f79f57eb7e603fe70d890b8845465466d9ae63af2298af5f3dc278b3",
+        "tracks/base/data/MOT17-04-FRCNN.txt": "b2c0d84f45cfa36440506c92249e2852828b08b01498576db4b918ec330cf058",
+        "tracks/base/data/MOT17-10-FRCNN.txt": "0c689417c9d4fb53af6b2d494f10389488ae25aad511956a9a21a94fce520a2e",
+        "tracks/base/data/MOT17-11-FRCNN.txt": "86ffef260457335d22117f3da81fa2e54569d36e520b3791cb742c30ddc7ec93",
+        "tracks/base/data/MOT17-13-FRCNN.txt": "d71e374fafeb996946856a85de4f54ea2748af9d282023ea2f404209d0878b7a",
+        "tracks/confirm/data/MOT17-02-FRCNN.txt": "d522e078454c06fa5854f3f6db913effe6409ebc9a3f3cc57be7e6824eb63367",
+        "tracks/confirm/data/MOT17-04-FRCNN.txt": "8c60149bcdbb073692ae068c62d856f8d97f68635b371ac4423c831f8fd9d0f3",
+        "tracks/confirm/data/MOT17-10-FRCNN.txt": "52dc83071938456ba9010977c0072ce56e4625603b1749cccc42912adad58b3b",
+        "tracks/confirm/data/MOT17-11-FRCNN.txt": "34ac4779bcfee158aaf9703f1f5560517faa47e9d478c2ae78859d8b3edae0a6",
+        "tracks/confirm/data/MOT17-13-FRCNN.txt": "d5b8ef82372cb29659a668843ddcd125e6153c70e41d0b1aa8662a308107204e",
+        "tracks/joint/data/MOT17-02-FRCNN.txt": "28e3f57ba4753f87c781655e358514ec8b24a04ac81968edf3acd792e0f17e07",
+        "tracks/joint/data/MOT17-04-FRCNN.txt": "37a05cac07993cfea6f194a403fd7ffbbe31accb32e1fc38a344663edb6f1e2c",
+        "tracks/joint/data/MOT17-10-FRCNN.txt": "5cbbe5cdaa75604a055f1b7046c4a8f89721dbdd6888911d2df4629c97d4fb88",
+        "tracks/joint/data/MOT17-11-FRCNN.txt": "e5a266f6d561d6982f296b1694ae2dadfad8f17b8878ec9731c61044b3021208",
+        "tracks/joint/data/MOT17-13-FRCNN.txt": "d0077453b500f32308fcebed57271d12452b47312b06ac3bb0ae5ad6d0144607",
+        "tracks/priority/data/MOT17-02-FRCNN.txt": "04ebaf2995c9b04b5d8fb15fc4011965d675d54b66e036423bde60e9bb08f9ca",
+        "tracks/priority/data/MOT17-04-FRCNN.txt": "b2c0d84f45cfa36440506c92249e2852828b08b01498576db4b918ec330cf058",
+        "tracks/priority/data/MOT17-10-FRCNN.txt": "23dbbd90a3e52597542112eb0cc62ed393ca233a71a53086e4a3bff561a995d8",
+        "tracks/priority/data/MOT17-11-FRCNN.txt": "3c1be27f79a7a4e4a0bb8769e03fcf74349177e74aaa540ca227b6699b7a53b0",
+        "tracks/priority/data/MOT17-13-FRCNN.txt": "64de984a9adad52b17917ab9ce4bd94c501f27b68737fc231005cb39b410ee0d",
+        "tracks/relink/data/MOT17-02-FRCNN.txt": "b3480450203b816af7df4532241c2ea55827857a70f3ae2408c89acf904086cf",
+        "tracks/relink/data/MOT17-04-FRCNN.txt": "b2c0d84f45cfa36440506c92249e2852828b08b01498576db4b918ec330cf058",
+        "tracks/relink/data/MOT17-10-FRCNN.txt": "61261e1a4ea6dcad439d239cd9b52abf0e8b4da389617d390aa53820464c9751",
+        "tracks/relink/data/MOT17-11-FRCNN.txt": "5f1721df1f8d0a2a5f76c00e2ff343d19b8b5e29c9d0bc28eca891666efff70f",
+        "tracks/relink/data/MOT17-13-FRCNN.txt": "47fce5f03cd426856f3e13b5a0267f834523241cffb6614294126aedca5cfa56"
+      }
+    },
+    "scores": {
+      "base": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.3836888230821561,
+          "IDSW": 70,
+          "HOTA": 0.33717589671381054,
+          "DetA": 0.3001282119119782,
+          "AssA": 0.3819880752923041,
+          "LocA": 0.8957507416781135,
+          "FP": 179,
+          "FN": 12352,
+          "Frag": 118
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.5738136483297641,
+          "IDSW": 71,
+          "HOTA": 0.506506325803008,
+          "DetA": 0.48900377952245566,
+          "AssA": 0.5258676340243527,
+          "LocA": 0.9092123586469888,
+          "FP": 17,
+          "FN": 21818,
+          "Frag": 107
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.4516006278837464,
+          "IDSW": 326,
+          "HOTA": 0.40673348516068514,
+          "DetA": 0.47771853286337373,
+          "AssA": 0.348925684494842,
+          "LocA": 0.8547256779585504,
+          "FP": 685,
+          "FN": 5340,
+          "Frag": 331
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5526507379707459,
+          "IDSW": 62,
+          "HOTA": 0.5096553058709115,
+          "DetA": 0.5347049340412453,
+          "AssA": 0.4861049561408331,
+          "LocA": 0.9178987695390436,
+          "FP": 124,
+          "FN": 3887,
+          "Frag": 63
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.5339304531085353,
+          "IDSW": 379,
+          "HOTA": 0.45954281827415855,
+          "DetA": 0.4527482086870651,
+          "AssA": 0.4709681216012682,
+          "LocA": 0.8492259602246098,
+          "FP": 754,
+          "FN": 5058,
+          "Frag": 347
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5190790931727222,
+          "IDSW": 908,
+          "HOTA": 0.46190252843231916,
+          "DetA": 0.4518961824166365,
+          "AssA": 0.4744792225737764,
+          "LocA": 0.8929945031519053,
+          "FP": 1759,
+          "FN": 48455,
+          "Frag": 966
+        }
+      },
+      "age": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.38496938653007323,
+          "IDSW": 68,
+          "HOTA": 0.33753848969082245,
+          "DetA": 0.3001282119119782,
+          "AssA": 0.38280158222918675,
+          "LocA": 0.8957507416781135,
+          "FP": 179,
+          "FN": 12352,
+          "Frag": 118
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.6093871482547434,
+          "IDSW": 51,
+          "HOTA": 0.5236806200208445,
+          "DetA": 0.48900377952245566,
+          "AssA": 0.5619998859529443,
+          "LocA": 0.9092123586469888,
+          "FP": 17,
+          "FN": 21818,
+          "Frag": 107
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.4350473291157304,
+          "IDSW": 335,
+          "HOTA": 0.3975975448945561,
+          "DetA": 0.47766354722893145,
+          "AssA": 0.33349685271263035,
+          "LocA": 0.8546964661744918,
+          "FP": 685,
+          "FN": 5340,
+          "Frag": 331
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5545039380501687,
+          "IDSW": 59,
+          "HOTA": 0.5074271667452391,
+          "DetA": 0.534079393790743,
+          "AssA": 0.48243467507709986,
+          "LocA": 0.9177759878586922,
+          "FP": 124,
+          "FN": 3887,
+          "Frag": 63
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.5314014752370917,
+          "IDSW": 372,
+          "HOTA": 0.4559306816509363,
+          "DetA": 0.45310200790495836,
+          "AssA": 0.46338015044299385,
+          "LocA": 0.8494495620498869,
+          "FP": 754,
+          "FN": 5058,
+          "Frag": 346
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5338886933395909,
+          "IDSW": 885,
+          "HOTA": 0.4690592972158097,
+          "DetA": 0.4518788659169966,
+          "AssA": 0.4893179950700475,
+          "LocA": 0.8930029282502014,
+          "FP": 1759,
+          "FN": 48455,
+          "Frag": 965
+        }
+      },
+      "confirm": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.38271356783919597,
+          "IDSW": 64,
+          "HOTA": 0.33589807948560557,
+          "DetA": 0.2972360694872978,
+          "AssA": 0.3826292672097323,
+          "LocA": 0.8974359150182625,
+          "FP": 145,
+          "FN": 12432,
+          "Frag": 111
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.5732205566866622,
+          "IDSW": 71,
+          "HOTA": 0.5055351587072213,
+          "DetA": 0.4870087480821179,
+          "AssA": 0.5259771922955025,
+          "LocA": 0.9095944050695726,
+          "FP": 14,
+          "FN": 21945,
+          "Frag": 103
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.4542957644677878,
+          "IDSW": 282,
+          "HOTA": 0.4064193949873336,
+          "DetA": 0.47349075723995154,
+          "AssA": 0.35120292816857807,
+          "LocA": 0.8570755248065232,
+          "FP": 561,
+          "FN": 5486,
+          "Frag": 306
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5502165944685105,
+          "IDSW": 54,
+          "HOTA": 0.5059887854412044,
+          "DetA": 0.5287932398223343,
+          "AssA": 0.4844556492036832,
+          "LocA": 0.9189576877927889,
+          "FP": 105,
+          "FN": 3972,
+          "Frag": 57
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.537799763415421,
+          "IDSW": 263,
+          "HOTA": 0.45808152744340036,
+          "DetA": 0.44320823035944323,
+          "AssA": 0.47746611662652255,
+          "LocA": 0.8520300034494136,
+          "FP": 602,
+          "FN": 5288,
+          "Frag": 307
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5193486162688467,
+          "IDSW": 734,
+          "HOTA": 0.46074440150426005,
+          "DetA": 0.44822919472800854,
+          "AssA": 0.4758124960885713,
+          "LocA": 0.8944296008570563,
+          "FP": 1427,
+          "FN": 49123,
+          "Frag": 884
+        }
+      },
+      "priority": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.3845692104525991,
+          "IDSW": 69,
+          "HOTA": 0.3374350151184325,
+          "DetA": 0.30036633079112096,
+          "AssA": 0.38225406942108947,
+          "LocA": 0.8958741032952049,
+          "FP": 179,
+          "FN": 12352,
+          "Frag": 118
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.5738136483297641,
+          "IDSW": 71,
+          "HOTA": 0.506506325803008,
+          "DetA": 0.48900377952245566,
+          "AssA": 0.5258676340243527,
+          "LocA": 0.9092123586469888,
+          "FP": 17,
+          "FN": 21818,
+          "Frag": 107
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.44960281596346857,
+          "IDSW": 289,
+          "HOTA": 0.40878480999748007,
+          "DetA": 0.47823152217440534,
+          "AssA": 0.3520139129741456,
+          "LocA": 0.8548409287892165,
+          "FP": 685,
+          "FN": 5340,
+          "Frag": 331
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5558276523926137,
+          "IDSW": 54,
+          "HOTA": 0.5119925831599654,
+          "DetA": 0.5348355566911781,
+          "AssA": 0.49042617262891897,
+          "LocA": 0.9178588370149084,
+          "FP": 124,
+          "FN": 3887,
+          "Frag": 63
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.538777660695469,
+          "IDSW": 343,
+          "HOTA": 0.4646337242486345,
+          "DetA": 0.45262893363853623,
+          "AssA": 0.4815188867251744,
+          "LocA": 0.8497816640453228,
+          "FP": 754,
+          "FN": 5058,
+          "Frag": 345
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5198612903646342,
+          "IDSW": 826,
+          "HOTA": 0.4630594014860165,
+          "DetA": 0.45201643235916916,
+          "AssA": 0.47668955570778376,
+          "LocA": 0.8930942857549414,
+          "FP": 1759,
+          "FN": 48455,
+          "Frag": 964
+        }
+      },
+      "relink": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.3843291048061147,
+          "IDSW": 68,
+          "HOTA": 0.3375410293015882,
+          "DetA": 0.30010574066701284,
+          "AssA": 0.3828105141942397,
+          "LocA": 0.8957568867952176,
+          "FP": 179,
+          "FN": 12352,
+          "Frag": 118
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.5738136483297641,
+          "IDSW": 71,
+          "HOTA": 0.506506325803008,
+          "DetA": 0.48900377952245566,
+          "AssA": 0.5258676340243527,
+          "LocA": 0.9092123586469888,
+          "FP": 17,
+          "FN": 21818,
+          "Frag": 107
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.4529325024972649,
+          "IDSW": 324,
+          "HOTA": 0.4070213645241748,
+          "DetA": 0.4776283796895429,
+          "AssA": 0.3494652182679971,
+          "LocA": 0.8546587303211137,
+          "FP": 685,
+          "FN": 5340,
+          "Frag": 331
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5545039380501687,
+          "IDSW": 60,
+          "HOTA": 0.510092857025759,
+          "DetA": 0.5347482016258218,
+          "AssA": 0.4868960610234728,
+          "LocA": 0.9178995643056735,
+          "FP": 124,
+          "FN": 3887,
+          "Frag": 63
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.5348788198103267,
+          "IDSW": 371,
+          "HOTA": 0.45975244388920283,
+          "DetA": 0.45255731371815405,
+          "AssA": 0.47155457377983,
+          "LocA": 0.8492366675901257,
+          "FP": 754,
+          "FN": 5058,
+          "Frag": 347
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5196657410666562,
+          "IDSW": 894,
+          "HOTA": 0.46205647256605553,
+          "DetA": 0.45186023613992327,
+          "AssA": 0.4748229571403013,
+          "LocA": 0.8929885191819862,
+          "FP": 1759,
+          "FN": 48455,
+          "Frag": 966
+        }
+      },
+      "joint": {
+        "MOT17-02-FRCNN": {
+          "IDF1": 0.38601567209162146,
+          "IDSW": 60,
+          "HOTA": 0.3370689676989998,
+          "DetA": 0.29758456961496527,
+          "AssA": 0.3847954895437812,
+          "LocA": 0.8972770041374929,
+          "FP": 149,
+          "FN": 12426,
+          "Frag": 115
+        },
+        "MOT17-04-FRCNN": {
+          "IDF1": 0.6092206816474285,
+          "IDSW": 49,
+          "HOTA": 0.5231615594174717,
+          "DetA": 0.487374037465152,
+          "AssA": 0.5627382909429937,
+          "LocA": 0.9095413970027906,
+          "FP": 14,
+          "FN": 21923,
+          "Frag": 104
+        },
+        "MOT17-10-FRCNN": {
+          "IDF1": 0.4512154031287605,
+          "IDSW": 238,
+          "HOTA": 0.4081861397622024,
+          "DetA": 0.4749395602400467,
+          "AssA": 0.3531856958986581,
+          "LocA": 0.8568665252531897,
+          "FP": 570,
+          "FN": 5473,
+          "Frag": 313
+        },
+        "MOT17-11-FRCNN": {
+          "IDF1": 0.5952063914780293,
+          "IDSW": 39,
+          "HOTA": 0.5305243114219733,
+          "DetA": 0.5286287731983216,
+          "AssA": 0.53282500856005,
+          "LocA": 0.9185832544241758,
+          "FP": 107,
+          "FN": 3959,
+          "Frag": 57
+        },
+        "MOT17-13-FRCNN": {
+          "IDF1": 0.5389530201342282,
+          "IDSW": 219,
+          "HOTA": 0.4585158284861842,
+          "DetA": 0.4432811235993624,
+          "AssA": 0.47851251741200357,
+          "LocA": 0.8524651121411111,
+          "FP": 623,
+          "FN": 5282,
+          "Frag": 308
+        },
+        "COMBINED_SEQ": {
+          "IDF1": 0.5413153235853386,
+          "IDSW": 605,
+          "HOTA": 0.47279341800778607,
+          "DetA": 0.4486563609516638,
+          "AssA": 0.5005916640248275,
+          "LocA": 0.8943538207271328,
+          "FP": 1463,
+          "FN": 49063,
+          "Frag": 897
+        }
+      }
+    },
+    "gaps": {
+      "MOT17-02-FRCNN": {
+        "all": {
+          "n": 86,
+          "outcomes": {
+            "base": {
+              "same": 47,
+              "changed": 18,
+              "transfer": 21,
+              "suppressed": 0,
+              "same_rate": 0.5465116279069767
+            },
+            "age": {
+              "same": 49,
+              "changed": 14,
+              "transfer": 23,
+              "suppressed": 0,
+              "same_rate": 0.5697674418604651
+            },
+            "confirm": {
+              "same": 43,
+              "changed": 6,
+              "transfer": 18,
+              "suppressed": 19,
+              "same_rate": 0.5
+            },
+            "priority": {
+              "same": 48,
+              "changed": 17,
+              "transfer": 21,
+              "suppressed": 0,
+              "same_rate": 0.5581395348837209
+            },
+            "relink": {
+              "same": 49,
+              "changed": 16,
+              "transfer": 21,
+              "suppressed": 0,
+              "same_rate": 0.5697674418604651
+            },
+            "joint": {
+              "same": 50,
+              "changed": 4,
+              "transfer": 20,
+              "suppressed": 12,
+              "same_rate": 0.5813953488372093
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 33,
+          "outcomes": {
+            "base": {
+              "same": 13,
+              "changed": 11,
+              "transfer": 9,
+              "suppressed": 0,
+              "same_rate": 0.3939393939393939
+            },
+            "age": {
+              "same": 15,
+              "changed": 7,
+              "transfer": 11,
+              "suppressed": 0,
+              "same_rate": 0.45454545454545453
+            },
+            "confirm": {
+              "same": 12,
+              "changed": 3,
+              "transfer": 7,
+              "suppressed": 11,
+              "same_rate": 0.36363636363636365
+            },
+            "priority": {
+              "same": 13,
+              "changed": 11,
+              "transfer": 9,
+              "suppressed": 0,
+              "same_rate": 0.3939393939393939
+            },
+            "relink": {
+              "same": 14,
+              "changed": 10,
+              "transfer": 9,
+              "suppressed": 0,
+              "same_rate": 0.42424242424242425
+            },
+            "joint": {
+              "same": 17,
+              "changed": 3,
+              "transfer": 8,
+              "suppressed": 5,
+              "same_rate": 0.5151515151515151
+            }
+          }
+        }
+      },
+      "MOT17-04-FRCNN": {
+        "all": {
+          "n": 63,
+          "outcomes": {
+            "base": {
+              "same": 37,
+              "changed": 25,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.5873015873015873
+            },
+            "age": {
+              "same": 57,
+              "changed": 5,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.9047619047619048
+            },
+            "confirm": {
+              "same": 33,
+              "changed": 0,
+              "transfer": 1,
+              "suppressed": 29,
+              "same_rate": 0.5238095238095238
+            },
+            "priority": {
+              "same": 37,
+              "changed": 25,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.5873015873015873
+            },
+            "relink": {
+              "same": 37,
+              "changed": 25,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.5873015873015873
+            },
+            "joint": {
+              "same": 56,
+              "changed": 0,
+              "transfer": 1,
+              "suppressed": 6,
+              "same_rate": 0.8888888888888888
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 23,
+          "outcomes": {
+            "base": {
+              "same": 3,
+              "changed": 19,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.13043478260869565
+            },
+            "age": {
+              "same": 18,
+              "changed": 4,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.782608695652174
+            },
+            "confirm": {
+              "same": 3,
+              "changed": 0,
+              "transfer": 1,
+              "suppressed": 19,
+              "same_rate": 0.13043478260869565
+            },
+            "priority": {
+              "same": 3,
+              "changed": 19,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.13043478260869565
+            },
+            "relink": {
+              "same": 3,
+              "changed": 19,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.13043478260869565
+            },
+            "joint": {
+              "same": 19,
+              "changed": 0,
+              "transfer": 1,
+              "suppressed": 3,
+              "same_rate": 0.8260869565217391
+            }
+          }
+        }
+      },
+      "MOT17-10-FRCNN": {
+        "all": {
+          "n": 317,
+          "outcomes": {
+            "base": {
+              "same": 102,
+              "changed": 117,
+              "transfer": 98,
+              "suppressed": 0,
+              "same_rate": 0.3217665615141956
+            },
+            "age": {
+              "same": 102,
+              "changed": 115,
+              "transfer": 100,
+              "suppressed": 0,
+              "same_rate": 0.3217665615141956
+            },
+            "confirm": {
+              "same": 93,
+              "changed": 54,
+              "transfer": 82,
+              "suppressed": 88,
+              "same_rate": 0.29337539432176657
+            },
+            "priority": {
+              "same": 100,
+              "changed": 117,
+              "transfer": 100,
+              "suppressed": 0,
+              "same_rate": 0.31545741324921134
+            },
+            "relink": {
+              "same": 102,
+              "changed": 115,
+              "transfer": 100,
+              "suppressed": 0,
+              "same_rate": 0.3217665615141956
+            },
+            "joint": {
+              "same": 98,
+              "changed": 51,
+              "transfer": 93,
+              "suppressed": 75,
+              "same_rate": 0.30914826498422715
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 84,
+          "outcomes": {
+            "base": {
+              "same": 17,
+              "changed": 32,
+              "transfer": 35,
+              "suppressed": 0,
+              "same_rate": 0.20238095238095238
+            },
+            "age": {
+              "same": 17,
+              "changed": 31,
+              "transfer": 36,
+              "suppressed": 0,
+              "same_rate": 0.20238095238095238
+            },
+            "confirm": {
+              "same": 14,
+              "changed": 12,
+              "transfer": 27,
+              "suppressed": 31,
+              "same_rate": 0.16666666666666666
+            },
+            "priority": {
+              "same": 16,
+              "changed": 33,
+              "transfer": 35,
+              "suppressed": 0,
+              "same_rate": 0.19047619047619047
+            },
+            "relink": {
+              "same": 19,
+              "changed": 30,
+              "transfer": 35,
+              "suppressed": 0,
+              "same_rate": 0.2261904761904762
+            },
+            "joint": {
+              "same": 18,
+              "changed": 12,
+              "transfer": 32,
+              "suppressed": 22,
+              "same_rate": 0.21428571428571427
+            }
+          }
+        }
+      },
+      "MOT17-11-FRCNN": {
+        "all": {
+          "n": 48,
+          "outcomes": {
+            "base": {
+              "same": 18,
+              "changed": 27,
+              "transfer": 3,
+              "suppressed": 0,
+              "same_rate": 0.375
+            },
+            "age": {
+              "same": 21,
+              "changed": 23,
+              "transfer": 4,
+              "suppressed": 0,
+              "same_rate": 0.4375
+            },
+            "confirm": {
+              "same": 17,
+              "changed": 7,
+              "transfer": 2,
+              "suppressed": 22,
+              "same_rate": 0.3541666666666667
+            },
+            "priority": {
+              "same": 18,
+              "changed": 28,
+              "transfer": 2,
+              "suppressed": 0,
+              "same_rate": 0.375
+            },
+            "relink": {
+              "same": 19,
+              "changed": 26,
+              "transfer": 3,
+              "suppressed": 0,
+              "same_rate": 0.3958333333333333
+            },
+            "joint": {
+              "same": 23,
+              "changed": 7,
+              "transfer": 2,
+              "suppressed": 16,
+              "same_rate": 0.4791666666666667
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 26,
+          "outcomes": {
+            "base": {
+              "same": 8,
+              "changed": 16,
+              "transfer": 2,
+              "suppressed": 0,
+              "same_rate": 0.3076923076923077
+            },
+            "age": {
+              "same": 12,
+              "changed": 12,
+              "transfer": 2,
+              "suppressed": 0,
+              "same_rate": 0.46153846153846156
+            },
+            "confirm": {
+              "same": 7,
+              "changed": 1,
+              "transfer": 1,
+              "suppressed": 17,
+              "same_rate": 0.2692307692307692
+            },
+            "priority": {
+              "same": 8,
+              "changed": 17,
+              "transfer": 1,
+              "suppressed": 0,
+              "same_rate": 0.3076923076923077
+            },
+            "relink": {
+              "same": 8,
+              "changed": 16,
+              "transfer": 2,
+              "suppressed": 0,
+              "same_rate": 0.3076923076923077
+            },
+            "joint": {
+              "same": 13,
+              "changed": 1,
+              "transfer": 0,
+              "suppressed": 12,
+              "same_rate": 0.5
+            }
+          }
+        }
+      },
+      "MOT17-13-FRCNN": {
+        "all": {
+          "n": 361,
+          "outcomes": {
+            "base": {
+              "same": 133,
+              "changed": 119,
+              "transfer": 109,
+              "suppressed": 0,
+              "same_rate": 0.3684210526315789
+            },
+            "age": {
+              "same": 137,
+              "changed": 116,
+              "transfer": 108,
+              "suppressed": 0,
+              "same_rate": 0.37950138504155123
+            },
+            "confirm": {
+              "same": 125,
+              "changed": 57,
+              "transfer": 85,
+              "suppressed": 94,
+              "same_rate": 0.3462603878116344
+            },
+            "priority": {
+              "same": 120,
+              "changed": 133,
+              "transfer": 108,
+              "suppressed": 0,
+              "same_rate": 0.33240997229916897
+            },
+            "relink": {
+              "same": 137,
+              "changed": 115,
+              "transfer": 109,
+              "suppressed": 0,
+              "same_rate": 0.37950138504155123
+            },
+            "joint": {
+              "same": 122,
+              "changed": 54,
+              "transfer": 91,
+              "suppressed": 94,
+              "same_rate": 0.3379501385041551
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 121,
+          "outcomes": {
+            "base": {
+              "same": 24,
+              "changed": 47,
+              "transfer": 50,
+              "suppressed": 0,
+              "same_rate": 0.19834710743801653
+            },
+            "age": {
+              "same": 29,
+              "changed": 43,
+              "transfer": 49,
+              "suppressed": 0,
+              "same_rate": 0.2396694214876033
+            },
+            "confirm": {
+              "same": 23,
+              "changed": 15,
+              "transfer": 42,
+              "suppressed": 41,
+              "same_rate": 0.19008264462809918
+            },
+            "priority": {
+              "same": 23,
+              "changed": 53,
+              "transfer": 45,
+              "suppressed": 0,
+              "same_rate": 0.19008264462809918
+            },
+            "relink": {
+              "same": 25,
+              "changed": 47,
+              "transfer": 49,
+              "suppressed": 0,
+              "same_rate": 0.2066115702479339
+            },
+            "joint": {
+              "same": 28,
+              "changed": 13,
+              "transfer": 42,
+              "suppressed": 38,
+              "same_rate": 0.23140495867768596
+            }
+          }
+        }
+      },
+      "COMBINED_SEQ": {
+        "all": {
+          "n": 875,
+          "outcomes": {
+            "base": {
+              "same": 337,
+              "changed": 306,
+              "transfer": 232,
+              "suppressed": 0,
+              "same_rate": 0.3851428571428571
+            },
+            "age": {
+              "same": 366,
+              "changed": 273,
+              "transfer": 236,
+              "suppressed": 0,
+              "same_rate": 0.41828571428571426
+            },
+            "confirm": {
+              "same": 311,
+              "changed": 124,
+              "transfer": 188,
+              "suppressed": 252,
+              "same_rate": 0.3554285714285714
+            },
+            "priority": {
+              "same": 323,
+              "changed": 320,
+              "transfer": 232,
+              "suppressed": 0,
+              "same_rate": 0.36914285714285716
+            },
+            "relink": {
+              "same": 344,
+              "changed": 297,
+              "transfer": 234,
+              "suppressed": 0,
+              "same_rate": 0.3931428571428571
+            },
+            "joint": {
+              "same": 349,
+              "changed": 116,
+              "transfer": 207,
+              "suppressed": 203,
+              "same_rate": 0.39885714285714285
+            }
+          }
+        },
+        "low_visibility": {
+          "n": 287,
+          "outcomes": {
+            "base": {
+              "same": 65,
+              "changed": 125,
+              "transfer": 97,
+              "suppressed": 0,
+              "same_rate": 0.2264808362369338
+            },
+            "age": {
+              "same": 91,
+              "changed": 97,
+              "transfer": 99,
+              "suppressed": 0,
+              "same_rate": 0.3170731707317073
+            },
+            "confirm": {
+              "same": 59,
+              "changed": 31,
+              "transfer": 78,
+              "suppressed": 119,
+              "same_rate": 0.20557491289198607
+            },
+            "priority": {
+              "same": 63,
+              "changed": 133,
+              "transfer": 91,
+              "suppressed": 0,
+              "same_rate": 0.21951219512195122
+            },
+            "relink": {
+              "same": 69,
+              "changed": 122,
+              "transfer": 96,
+              "suppressed": 0,
+              "same_rate": 0.24041811846689895
+            },
+            "joint": {
+              "same": 95,
+              "changed": 29,
+              "transfer": 83,
+              "suppressed": 80,
+              "same_rate": 0.3310104529616725
+            }
+          }
+        }
+      }
+    },
+    "timings": {
+      "MOT17-02-FRCNN": {
+        "frame_rate": 30,
+        "length": 600,
+        "timing": {
+          "base": {
+            "first_ms": 0.8204000000091582,
+            "p50_p95_ms": [
+              1.0882999999921594,
+              1.4520350000196913
+            ]
+          },
+          "age": {
+            "first_ms": 0.5767999999761741,
+            "p50_p95_ms": [
+              1.0940999999888845,
+              1.459745000019552
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.7613000000219472,
+            "p50_p95_ms": [
+              1.0435499999914555,
+              1.4366000000109125
+            ]
+          },
+          "priority": {
+            "first_ms": 0.8384999999861975,
+            "p50_p95_ms": [
+              1.0761000000059084,
+              1.449605000001952
+            ]
+          },
+          "relink": {
+            "first_ms": 0.6675999999856685,
+            "p50_p95_ms": [
+              1.1139500000183489,
+              1.5313999999847283
+            ]
+          },
+          "joint": {
+            "first_ms": 0.6960999999705564,
+            "p50_p95_ms": [
+              1.173950000008972,
+              1.555845000024192
+            ]
+          }
+        }
+      },
+      "MOT17-04-FRCNN": {
+        "frame_rate": 30,
+        "length": 1050,
+        "timing": {
+          "base": {
+            "first_ms": 1.4423999999735315,
+            "p50_p95_ms": [
+              2.0284000000003743,
+              3.1133499999953074
+            ]
+          },
+          "age": {
+            "first_ms": 0.9431000000290624,
+            "p50_p95_ms": [
+              2.1365500000172233,
+              3.6539550000213685
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.9537999999906788,
+            "p50_p95_ms": [
+              2.1287999999799467,
+              3.5879199999726543
+            ]
+          },
+          "priority": {
+            "first_ms": 1.7251999999530199,
+            "p50_p95_ms": [
+              2.1703999999829193,
+              3.7789200000190704
+            ]
+          },
+          "relink": {
+            "first_ms": 0.9918000000084248,
+            "p50_p95_ms": [
+              2.2063000000116517,
+              3.659419999959823
+            ]
+          },
+          "joint": {
+            "first_ms": 1.1471000000256026,
+            "p50_p95_ms": [
+              2.2911500000191154,
+              3.9344800000066007
+            ]
+          }
+        }
+      },
+      "MOT17-10-FRCNN": {
+        "frame_rate": 30,
+        "length": 654,
+        "timing": {
+          "base": {
+            "first_ms": 1.0722999999757121,
+            "p50_p95_ms": [
+              1.3296500000024025,
+              2.486609999994016
+            ]
+          },
+          "age": {
+            "first_ms": 0.6665000000225518,
+            "p50_p95_ms": [
+              1.4588999999887164,
+              2.8590399999615106
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.68540000000894,
+            "p50_p95_ms": [
+              1.3928000000191787,
+              2.479329999988522
+            ]
+          },
+          "priority": {
+            "first_ms": 0.7027999999991152,
+            "p50_p95_ms": [
+              1.2922999999886997,
+              2.0791250000257846
+            ]
+          },
+          "relink": {
+            "first_ms": 0.9236999999870932,
+            "p50_p95_ms": [
+              1.2911500000143405,
+              1.8034500000197797
+            ]
+          },
+          "joint": {
+            "first_ms": 0.7350000000201362,
+            "p50_p95_ms": [
+              1.427299999988918,
+              2.0128100000164295
+            ]
+          }
+        }
+      },
+      "MOT17-11-FRCNN": {
+        "frame_rate": 30,
+        "length": 900,
+        "timing": {
+          "base": {
+            "first_ms": 0.4764000000250235,
+            "p50_p95_ms": [
+              0.5330500000013672,
+              0.9685399999966648
+            ]
+          },
+          "age": {
+            "first_ms": 0.7160000000112632,
+            "p50_p95_ms": [
+              0.5672499999889169,
+              1.0878000000047903
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.47660000001314984,
+            "p50_p95_ms": [
+              0.547050000022864,
+              1.0200849999762338
+            ]
+          },
+          "priority": {
+            "first_ms": 0.45339999996940605,
+            "p50_p95_ms": [
+              0.550599999996848,
+              0.977775000001202
+            ]
+          },
+          "relink": {
+            "first_ms": 0.5176999999889631,
+            "p50_p95_ms": [
+              0.5759500000124262,
+              1.0482149999631927
+            ]
+          },
+          "joint": {
+            "first_ms": 0.5510000000299442,
+            "p50_p95_ms": [
+              0.6142499999839401,
+              1.1490600000115585
+            ]
+          }
+        }
+      },
+      "MOT17-13-FRCNN": {
+        "frame_rate": 25,
+        "length": 750,
+        "timing": {
+          "base": {
+            "first_ms": 0.7577999999739404,
+            "p50_p95_ms": [
+              0.924250000025495,
+              2.0271100000002202
+            ]
+          },
+          "age": {
+            "first_ms": 0.7186000000274362,
+            "p50_p95_ms": [
+              0.9683000000109132,
+              2.2029149999866604
+            ]
+          },
+          "confirm": {
+            "first_ms": 0.7418000000143365,
+            "p50_p95_ms": [
+              0.8708500000125241,
+              1.8759950000060135
+            ]
+          },
+          "priority": {
+            "first_ms": 0.7677000000398948,
+            "p50_p95_ms": [
+              0.8818000000303527,
+              2.0398349999908305
+            ]
+          },
+          "relink": {
+            "first_ms": 0.8063999999876614,
+            "p50_p95_ms": [
+              0.9143999999992047,
+              2.0665750000119942
+            ]
+          },
+          "joint": {
+            "first_ms": 0.8270999999808737,
+            "p50_p95_ms": [
+              1.1202000000025691,
+              2.5656449999473807
+            ]
+          }
+        }
+      }
+    },
+    "cases": {
+      "wrong_owner": {
+        "gt": 41,
+        "before": 253,
+        "after": 255,
+        "first": 10,
+        "last": 9,
+        "min_visibility": 0.030857,
+        "occluded": true,
+        "base": {
+          "before_id": 48,
+          "after_id": 48,
+          "previous_gt": 42,
+          "outcome": "transfer"
+        },
+        "age": {
+          "before_id": 45,
+          "after_id": 45,
+          "previous_gt": 42,
+          "outcome": "transfer"
+        },
+        "confirm": {
+          "before_id": 0,
+          "after_id": 48,
+          "previous_gt": 42,
+          "outcome": "suppressed"
+        },
+        "priority": {
+          "before_id": 48,
+          "after_id": 48,
+          "previous_gt": 42,
+          "outcome": "transfer"
+        },
+        "relink": {
+          "before_id": 47,
+          "after_id": 47,
+          "previous_gt": 42,
+          "outcome": "transfer"
+        },
+        "joint": {
+          "before_id": 0,
+          "after_id": 42,
+          "previous_gt": 42,
+          "outcome": "suppressed"
+        },
+        "sequence": "MOT17-02-FRCNN"
+      },
+      "gain": {
+        "gt": 57,
+        "before": 359,
+        "after": 368,
+        "first": 12,
+        "last": 12,
+        "min_visibility": 0.19048,
+        "occluded": true,
+        "base": {
+          "before_id": 44,
+          "after_id": 75,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "age": {
+          "before_id": 41,
+          "after_id": 69,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "confirm": {
+          "before_id": 44,
+          "after_id": 0,
+          "previous_gt": null,
+          "outcome": "suppressed"
+        },
+        "priority": {
+          "before_id": 44,
+          "after_id": 75,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "relink": {
+          "before_id": 43,
+          "after_id": 43,
+          "previous_gt": 57,
+          "outcome": "same"
+        },
+        "joint": {
+          "before_id": 38,
+          "after_id": 38,
+          "previous_gt": 57,
+          "outcome": "same"
+        },
+        "sequence": "MOT17-02-FRCNN"
+      },
+      "loss": {
+        "gt": 39,
+        "before": 45,
+        "after": 49,
+        "first": 12,
+        "last": 9,
+        "min_visibility": 0.63927,
+        "occluded": false,
+        "base": {
+          "before_id": 54,
+          "after_id": 54,
+          "previous_gt": 39,
+          "outcome": "same"
+        },
+        "age": {
+          "before_id": 54,
+          "after_id": 54,
+          "previous_gt": 39,
+          "outcome": "same"
+        },
+        "confirm": {
+          "before_id": 54,
+          "after_id": 54,
+          "previous_gt": 39,
+          "outcome": "same"
+        },
+        "priority": {
+          "before_id": 48,
+          "after_id": 54,
+          "previous_gt": 40,
+          "outcome": "transfer"
+        },
+        "relink": {
+          "before_id": 50,
+          "after_id": 57,
+          "previous_gt": null,
+          "outcome": "changed"
+        },
+        "joint": {
+          "before_id": 46,
+          "after_id": 52,
+          "previous_gt": 40,
+          "outcome": "transfer"
+        },
+        "sequence": "MOT17-10-FRCNN"
+      },
+      "same_vs_transfer": {
+        "gt": 72,
+        "before": 160,
+        "after": 162,
+        "first": 6,
+        "last": 5,
+        "min_visibility": 1.0,
+        "occluded": false,
+        "base": {
+          "before_id": 153,
+          "after_id": 119,
+          "previous_gt": 73,
+          "outcome": "transfer"
+        },
+        "age": {
+          "before_id": 146,
+          "after_id": 116,
+          "previous_gt": 73,
+          "outcome": "transfer"
+        },
+        "confirm": {
+          "before_id": 153,
+          "after_id": 119,
+          "previous_gt": 73,
+          "outcome": "transfer"
+        },
+        "priority": {
+          "before_id": 155,
+          "after_id": 124,
+          "previous_gt": 73,
+          "outcome": "transfer"
+        },
+        "relink": {
+          "before_id": 115,
+          "after_id": 115,
+          "previous_gt": 72,
+          "outcome": "same"
+        },
+        "joint": {
+          "before_id": 133,
+          "after_id": 115,
+          "previous_gt": 73,
+          "outcome": "transfer"
+        },
+        "sequence": "MOT17-13-FRCNN"
+      }
+    }
+  }
+}
