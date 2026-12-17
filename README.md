@@ -1,4 +1,4 @@
-# 离线视频行人感知
+# MOT17 行人跟踪与身份恢复
 
 [English](README.en.md) · [实验与复现](docs/recovery.md) · [逐序列结果](results/recovery/summary.json) · [代码](recovery.py)
 
@@ -11,6 +11,19 @@
 13 序列 GT 72 从第 160 帧到第 162 帧，基线把 GT 73 用过的 ID 119 接给 GT 72，重连组保留 ID 115。中间帧可见度为 1.00，说明检测中断也会发生在可见目标上。两组各自编号。10 序列 GT 39 则出现相反效果，重连组发生换号。
 
 用 Python 3.11 运行 `python report_recovery.py` 可核对公开计数与主判据。历史实验使用另一组检测器，指标分开解释。[冻结协议](experiments/recovery.md) · [来源和许可](LICENSE.md)
+
+### 四帧演示
+
+在 Python 3.11 隔离环境中，从仓库根目录运行。使用合成像素框，无需下载数据或权重。
+
+```sh
+python -m pip install -r requirements-recovery.txt
+python demo_recovery.py
+```
+
+行人先向右移动 4 像素，第 3 帧没有检测，第 4 帧回到最后观测位置。输出按帧列出检测框对应的 ID。基线为 `[[1], [1], [], [2]]`，重连组为 `[[1], [1], [], [1]]`。若回来的是另一人，同样的重连就可能错接。七段 MOT17 视频均有使用历史，不能据此声称对未见视频泛化。
+
+## 历史视频检测实验
 
 把 [COCO 自训 YOLO11n](https://github.com/1b-debug/coco2017-scratch-detector) 和 MOT17 目标跟踪接起来。从视频或图像序列生成带置信度的检测框、带 ID 的轨迹和可播放的回放，并把检测缓存冻结下来，方便单独比较关联方法。
 
