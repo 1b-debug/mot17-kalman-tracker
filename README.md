@@ -1,5 +1,7 @@
 # MOT17 行人跟踪与身份恢复
 
+[轨迹保留期迁移到 KITTI 三维跟踪的结果](docs/transfer.md)
+
 [English](README.en.md) · [实验与复现](docs/recovery.md) · [逐序列结果](results/recovery/summary.json) · [代码](recovery.py)
 
 ## 行人重现时，最后一次看到的框能接回原 ID 吗？

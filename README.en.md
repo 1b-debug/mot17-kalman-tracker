@@ -1,5 +1,7 @@
 # Pedestrian tracking after detection gaps
 
+[Transferring track retention to KITTI 3D tracking](docs/transfer.md)
+
 [中文](README.md) · [Protocol and reproduction](docs/recovery.md) · [Results](results/recovery/summary.json) · [Tracker](recovery.py) · [Rights and sources](LICENSE.md)
 
 Can the last observed box recover a pedestrian's identity after a gap? On five previously evaluated MOT17 sequences (3,954 frames), we froze public Faster R-CNN detections and offered unmatched dormant tracks one more association pass. Across 287 low-visibility gaps, same-ID returns rose from **65 to 69** and wrong-owner transfers fell from 97 to 96. Combined HOTA went from **46.190 to 46.206**. The unrounded gain of 0.0154 points missed the preregistered 0.20-point threshold.
