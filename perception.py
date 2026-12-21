@@ -1,4 +1,4 @@
-"""Read frames, cache pedestrian detections, and produce tracks and a local video."""
+"""读取视频帧，缓存行人检测结果，生成轨迹与本地视频。"""
 
 from argparse import ArgumentParser
 from collections import defaultdict, deque
@@ -245,11 +245,11 @@ def main():
     parser.add_argument('--device', choices=('cpu', 'dml'), default='cpu')
     parser.add_argument('--association', choices=('last_box', 'kalman', 'kalman_two_stage'), default='kalman')
     parser.add_argument('--threshold', type=float, default=0.25)
-    parser.add_argument('--low-threshold', type=float, help='Secondary score floor for kalman_two_stage')
+    parser.add_argument('--low-threshold', type=float, help='kalman_two_stage 第二阶段的分数下限')
     parser.add_argument('--gate', type=float, default=0.30)
     parser.add_argument('--max-age', type=int, default=12)
     parser.add_argument('--reference-size', type=int, nargs=2, metavar=('WIDTH', 'HEIGHT'))
-    parser.add_argument('--fps', type=float, default=30.0, help='Playback FPS of an image directory')
+    parser.add_argument('--fps', type=float, default=30.0, help='图像目录的回放帧率')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--cache-only', action='store_true')
     parser.add_argument('--no-replay', action='store_true')

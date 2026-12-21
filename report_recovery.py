@@ -1,4 +1,4 @@
-"""Verify T11 output hashes and summarize common detection gaps."""
+"""核查 T11 输出摘要并统计共同检测缺口。"""
 
 import json
 from argparse import ArgumentParser
@@ -120,7 +120,7 @@ def replay(data: dict) -> None:
                     raise ValueError("denominator mismatch")
         scores = result["scores"]
         low = groups["COMBINED_SEQ"]["low_visibility"]["outcomes"]
-        print(split, "HOTA IDF1 IDSW Frag same changed transfer suppressed")
+        print("开发组" if split == "dev" else "复评组", "HOTA IDF1 身份切换 片段中断 原编号 换号 错接 抑制")
         for method in METHODS:
             if set(scores[method]) != set(groups):
                 raise ValueError("missing sequence")
@@ -138,7 +138,8 @@ def replay(data: dict) -> None:
         )
         wrong = low["relink"]["transfer"] - low["base"]["transfer"]
         print(
-            f"delta HOTA {delta:+.4f}, delta transfer {wrong:+d}, criterion met {delta >= 0.2 and wrong <= 0}"
+            f"HOTA 变化 {delta:+.4f} 点，错接变化 {wrong:+d} 次，"
+            + ("达到预设门槛" if delta >= 0.2 and wrong <= 0 else "未达到预设门槛")
         )
 
 

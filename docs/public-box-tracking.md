@@ -83,7 +83,7 @@ py -3.11 -m venv .venv
 
 ## 实现与来源
 
-项目内实现 IoU、用对偶势与增广路径求解的匈牙利算法、卡尔曼预测与更新、轨迹生命期和双栏视频。TrackEval 计算官方指标，NumPy 计算矩阵，OpenCV 和 FFmpeg 处理视频。Codex 协助编写代码、运行对照、验证报告和整理文档。数据和检测框由 MOTChallenge 提供，本仓库发布代码和汇总结果。
+项目内实现 IoU、用对偶势与增广路径求解的匈牙利算法、卡尔曼预测与更新、轨迹生命期和双栏视频。TrackEval 计算官方指标，NumPy 计算矩阵，OpenCV 和 FFmpeg 处理视频。数据和检测框由 MOTChallenge 提供，本仓库发布代码和汇总结果。
 
 [MOT17 官方档案](https://motchallenge.net/data/MOT17/) · [官方标签压缩包](https://motchallenge.net/data/MOT17Labels.zip) · [TrackEval](https://github.com/JonathonLuiten/TrackEval)
 

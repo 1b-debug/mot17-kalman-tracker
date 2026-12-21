@@ -1,49 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
-<title>MOT17 recovery • Same endpoints, two association rules</title>
+<title>MOT17 身份恢复 · 同一缺口的两种关联规则</title>
 <rect width="960" height="420" fill="#f5f8fc" rx="14"/>
 <g font-family="Arial, sans-serif" fill="#122d48">
-<text x="25" y="37" font-size="24" font-weight="700" fill="#122d48">MOT17  /  ID before and after a detection gap</text>
-<text x="25" y="79" font-size="18" font-weight="700" fill="#122d48">Seq 02   ·   GT 57</text>
-<text x="25" y="107" font-size="17" font-weight="400" fill="#122d48">Frame 359 → 368</text>
-<text x="25" y="134" font-size="15" font-weight="400" fill="#536780">Min. visibility 0.19</text>
-<text x="274" y="79" font-size="17" font-weight="700" fill="#122d48">Base</text>
+<text x="25" y="37" font-size="24" font-weight="700" fill="#122d48">MOT17  /  检测中断前后的身份编号</text>
+<text x="25" y="79" font-size="18" font-weight="700" fill="#122d48">序列 02   ·   GT 57</text>
+<text x="25" y="107" font-size="17" font-weight="400" fill="#122d48">帧 359 → 368</text>
+<text x="25" y="134" font-size="15" font-weight="400" fill="#536780">最低可见度 0.19</text>
+<text x="274" y="79" font-size="17" font-weight="700" fill="#122d48">基线</text>
 <text x="370" y="79" font-size="17" font-weight="400" fill="#122d48">ID 44</text>
 <path d="M 448 73 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="79" font-size="17" font-weight="700" fill="#af3c24">ID 75</text>
-<text x="687" y="79" font-size="17" font-weight="400" fill="#af3c24">Changed ID</text>
-<text x="274" y="119" font-size="17" font-weight="700" fill="#122d48">Relink</text>
+<text x="687" y="79" font-size="17" font-weight="400" fill="#af3c24">换号</text>
+<text x="274" y="119" font-size="17" font-weight="700" fill="#122d48">末框重连</text>
 <text x="370" y="119" font-size="17" font-weight="400" fill="#122d48">ID 43</text>
 <path d="M 448 113 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="119" font-size="17" font-weight="700" fill="#08786f">ID 43</text>
-<text x="687" y="119" font-size="17" font-weight="400" fill="#08786f">Same ID</text>
+<text x="687" y="119" font-size="17" font-weight="400" fill="#08786f">保持原 ID</text>
 <path d="M25 151 H 930" stroke="#cddae8"/>
-<text x="25" y="190" font-size="18" font-weight="700" fill="#122d48">Seq 10   ·   GT 39</text>
-<text x="25" y="218" font-size="17" font-weight="400" fill="#122d48">Frame 45 → 49</text>
-<text x="25" y="245" font-size="15" font-weight="400" fill="#536780">Min. visibility 0.64</text>
-<text x="274" y="190" font-size="17" font-weight="700" fill="#122d48">Base</text>
+<text x="25" y="190" font-size="18" font-weight="700" fill="#122d48">序列 10   ·   GT 39</text>
+<text x="25" y="218" font-size="17" font-weight="400" fill="#122d48">帧 45 → 49</text>
+<text x="25" y="245" font-size="15" font-weight="400" fill="#536780">最低可见度 0.64</text>
+<text x="274" y="190" font-size="17" font-weight="700" fill="#122d48">基线</text>
 <text x="370" y="190" font-size="17" font-weight="400" fill="#122d48">ID 54</text>
 <path d="M 448 184 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="190" font-size="17" font-weight="700" fill="#08786f">ID 54</text>
-<text x="687" y="190" font-size="17" font-weight="400" fill="#08786f">Same ID</text>
-<text x="274" y="230" font-size="17" font-weight="700" fill="#122d48">Relink</text>
+<text x="687" y="190" font-size="17" font-weight="400" fill="#08786f">保持原 ID</text>
+<text x="274" y="230" font-size="17" font-weight="700" fill="#122d48">末框重连</text>
 <text x="370" y="230" font-size="17" font-weight="400" fill="#122d48">ID 50</text>
 <path d="M 448 224 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="230" font-size="17" font-weight="700" fill="#af3c24">ID 57</text>
-<text x="687" y="230" font-size="17" font-weight="400" fill="#af3c24">Changed ID</text>
+<text x="687" y="230" font-size="17" font-weight="400" fill="#af3c24">换号</text>
 <path d="M25 262 H 930" stroke="#cddae8"/>
-<text x="25" y="301" font-size="18" font-weight="700" fill="#122d48">Seq 13   ·   GT 72</text>
-<text x="25" y="329" font-size="17" font-weight="400" fill="#122d48">Frame 160 → 162</text>
-<text x="25" y="356" font-size="15" font-weight="400" fill="#536780">Min. visibility 1.00</text>
-<text x="274" y="301" font-size="17" font-weight="700" fill="#122d48">Base</text>
+<text x="25" y="301" font-size="18" font-weight="700" fill="#122d48">序列 13   ·   GT 72</text>
+<text x="25" y="329" font-size="17" font-weight="400" fill="#122d48">帧 160 → 162</text>
+<text x="25" y="356" font-size="15" font-weight="400" fill="#536780">最低可见度 1.00</text>
+<text x="274" y="301" font-size="17" font-weight="700" fill="#122d48">基线</text>
 <text x="370" y="301" font-size="17" font-weight="400" fill="#122d48">ID 153</text>
 <path d="M 448 295 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="301" font-size="17" font-weight="700" fill="#af3c24">ID 119</text>
-<text x="687" y="301" font-size="17" font-weight="400" fill="#af3c24">Previously GT 73</text>
-<text x="274" y="341" font-size="17" font-weight="700" fill="#122d48">Relink</text>
+<text x="687" y="301" font-size="17" font-weight="400" fill="#af3c24">错接，原属 GT 73</text>
+<text x="274" y="341" font-size="17" font-weight="700" fill="#122d48">末框重连</text>
 <text x="370" y="341" font-size="17" font-weight="400" fill="#122d48">ID 115</text>
 <path d="M 448 335 h 113" stroke="#6c8195" stroke-width="2" stroke-dasharray="5 5"/>
 <text x="580" y="341" font-size="17" font-weight="700" fill="#08786f">ID 115</text>
-<text x="687" y="341" font-size="17" font-weight="400" fill="#08786f">Same ID</text>
+<text x="687" y="341" font-size="17" font-weight="400" fill="#08786f">保持原 ID</text>
 <path d="M25 373 H 930" stroke="#cddae8"/>
-<text x="25" y="405" font-size="15" font-weight="400" fill="#122d48">Dashed line = unmatched frames. IDs are local to each method. Visibility below 0.50 is an occlusion proxy.</text>
+<text x="25" y="405" font-size="15" font-weight="400" fill="#122d48">虚线表示未匹配帧。编号仅在同一方法内比较。最低可见度低于 0.50 时记为可能遮挡。</text>
 </g></svg>

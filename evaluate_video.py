@@ -1,4 +1,4 @@
-"""Freeze thresholds on development MOT17 sequences, then run the 2 x 2 comparison."""
+"""在 MOT17 开发序列上固定阈值，再进行两因素各两档对照。"""
 
 from argparse import ArgumentParser
 import json

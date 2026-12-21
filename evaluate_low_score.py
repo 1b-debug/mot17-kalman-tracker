@@ -1,4 +1,4 @@
-"""Select a low-score floor on MOT17 development videos, then compare three policies."""
+"""在 MOT17 开发视频上确定低分阈值下限，再比较三种策略。"""
 
 from argparse import ArgumentParser
 from importlib.metadata import version

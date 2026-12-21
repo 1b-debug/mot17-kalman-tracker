@@ -1,4 +1,4 @@
-"""Download MOT17 labels and corresponding official sequence videos."""
+"""下载 MOT17 标注和对应的官方序列视频。"""
 
 from argparse import ArgumentParser
 from pathlib import Path

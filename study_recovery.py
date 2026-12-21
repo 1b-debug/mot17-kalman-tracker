@@ -1,4 +1,4 @@
-"""Run causal association first, then diagnose common detection gaps with labels."""
+"""先按时间顺序进行因果关联，再用标注诊断各方法共有的检测缺口。"""
 
 import csv
 import json

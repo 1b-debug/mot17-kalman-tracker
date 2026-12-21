@@ -1,4 +1,4 @@
-name: CPU checks
+name: 处理器端测试
 on: [push, pull_request]
 jobs:
   tracker:

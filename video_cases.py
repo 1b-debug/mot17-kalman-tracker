@@ -1,4 +1,4 @@
-"""Diagnose detector gaps and wrong associations using frame-local MOT labels."""
+"""利用 MOT 逐帧标注诊断漏检与错误关联。"""
 
 from tracker import associate, iou_matrix
 

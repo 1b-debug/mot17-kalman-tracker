@@ -1,5 +1,7 @@
 # 离线视频感知复现
 
+只需重绘历史指标图时，安装 `requirements-recovery.txt` 中的依赖并运行 `python report_video.py --plot-only`。逐帧回放另需下述检测缓存。
+
 项目分两步。先从视频或按文件名自然排序的图像目录取帧，把行人框和置信度存入统一缓存，再按同一列表运行关联。只改变关联方式时，可以复用缓存。公开检测框入口 `run_tracking.py` 继续可用，`perception.py --public-detections` 也支持把 MOT 检测文件转成同格式的缓存。
 
 ## 环境、视频和权重
