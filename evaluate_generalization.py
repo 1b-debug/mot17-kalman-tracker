@@ -1,4 +1,4 @@
-"""Compare tracker IDs on fixed MOT17 inputs with nested, seeded detection dropout."""
+"""在固定 MOT17 输入上按种子分层递增地丢弃检测框，比较跟踪器的身份保持情况。"""
 
 from argparse import ArgumentParser
 from collections import defaultdict

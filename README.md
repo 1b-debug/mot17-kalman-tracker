@@ -1,8 +1,10 @@
 # MOT17 行人跟踪与身份恢复
 
+[版本记录与附件校验](CHANGELOG.md)
+
 [轨迹保留期迁移到 KITTI 三维跟踪的结果](docs/transfer.md)
 
-[English](README.en.md) · [实验与复现](docs/recovery.md) · [逐序列结果](results/recovery/summary.json) · [代码](recovery.py)
+[技术报告](docs/report.md) · [36 秒中文演示](results/recovery.mp4) · [实验与复现](docs/recovery.md) · [逐序列结果](results/recovery/summary.json) · [代码](recovery.py)
 
 ## 行人重现时，最后一次看到的框能接回原 ID 吗？
 
@@ -45,7 +47,7 @@ python demo_recovery.py
 
 低分续接指匹配到了既有预测 ID，仍可能续错人。04 序列第 221 帧，置信度 **0.254** 的框以 **0.856** 的预测 IoU 接住 GT 71 的 ID 37，基线漏掉中间 7 帧并换了 ID。02 序列第 17 帧，置信度 **0.309** 的框以 **0.932** 的预测 IoU，把前一帧属于 GT 8 的 ID 15 接到 GT 2。 [并排逐帧证据](results/low-score/cases.json) · [指标图](https://raw.githubusercontent.com/1b-debug/mot17-kalman-tracker/main/results/low-score/comparison.svg)
 
-本项目沿用已有的卡尔曼框预测、IoU 门限与匈牙利分配，借鉴 BYTE 的高分优先和低分续接。两阶段均以几何 IoU 作相似度，使用相同的 0.30 门槛和现有 12 帧寿命窗口，检测器为自训 YOLO11n。论文的 ByteTrack 系统使用 YOLOX，在 MOT17 实验中保留丢失轨迹 30 帧。BYTE 上层方法也允许第一阶段使用外观特征。本轮的两阶段规则、诊断和演示由项目实现，Codex 协助开发、运行和核验。 [ByteTrack 论文第 3 节](https://arxiv.org/html/2110.06864v3#S3)
+本项目沿用已有的卡尔曼框预测、IoU 门限与匈牙利分配，借鉴 BYTE 的高分优先和低分续接。两阶段均以几何 IoU 作相似度，使用相同的 0.30 门槛和现有 12 帧寿命窗口，检测器为自训 YOLO11n。论文的 ByteTrack 系统使用 YOLOX，在 MOT17 实验中保留丢失轨迹 30 帧。BYTE 上层方法也允许第一阶段使用外观特征。本轮的两阶段规则、诊断和演示由项目实现。 [ByteTrack 论文第 3 节](https://arxiv.org/html/2110.06864v3#S3)
 
 ## 第三轮 · 检测器与关联方法对照
 
@@ -108,4 +110,4 @@ python demo_recovery.py
 
 ## 实现与来源
 
-Ultralytics 提供 YOLO11n 结构和官方权重，COCO 仓库提供本项目自训权重与 ONNX 坐标转换。MOTChallenge 提供序列与标注，TrackEval 负责标准指标。项目代码实现视频和图像输入、实验缓存、IoU、匈牙利匹配、卡尔曼关联、失败审计和回放。Codex 协助编写代码、运行实验和核验结果。
+Ultralytics 提供 YOLO11n 结构和官方权重，COCO 仓库提供本项目自训权重与 ONNX 坐标转换。MOTChallenge 提供序列与标注，TrackEval 负责标准指标。项目代码实现视频和图像输入、实验缓存、IoU、匈牙利匹配、卡尔曼关联、失败审计和回放。

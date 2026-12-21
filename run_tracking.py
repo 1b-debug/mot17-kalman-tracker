@@ -1,4 +1,4 @@
-"""Track the same MOT17 detections with and without Kalman prediction."""
+"""在相同 MOT17 检测结果上比较启用和关闭卡尔曼预测的跟踪效果。"""
 
 from argparse import ArgumentParser
 from collections import defaultdict, deque
@@ -182,7 +182,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=Path('data'))
     parser.add_argument('--output', type=Path, default=Path('results'))
-    parser.add_argument('--limit', type=int, help='Limit each sequence for a smoke run')
+    parser.add_argument('--limit', type=int, help='限制每个序列的处理帧数，用于快速验证')
     parser.add_argument('--min-score', type=float, default=0.50)
     parser.add_argument('--no-video', action='store_true')
     args = parser.parse_args()

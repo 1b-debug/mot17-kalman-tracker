@@ -1,11 +1,10 @@
-"""Draw a fixed-evaluation score figure and an animated comparison of two measured cases."""
+"""绘制低分关联对照和案例。"""
 
 from argparse import ArgumentParser
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use('Agg')
+from score_svg import save_chart
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -13,7 +12,7 @@ from evaluate_low_score import POLICIES
 from report_video import text_svg
 
 
-LABELS = ('A · high only', 'B · lower threshold', 'C · two stages')
+LABELS = ('A · 仅高分', 'B · 降阈值', 'C · 二阶段')
 COLORS = ('#376584', '#996446', '#25806a')
 AMBER = '#ba620e'
 
@@ -27,16 +26,16 @@ def plot(evaluation, destination):
         axes[0].bar(x + (index - 1) * .24, [100 * values[key] for key in labels], .22, color=color, label=name)
         axes[1].bar(index, values['IDSW'], color=color)
         axes[2].bar(np.array([0, 1]) + (index - 1) * .24, [values['FP'], values['FN']], .22, color=color)
-    axes[0].set(xticks=x, xticklabels=labels, ylabel='Score (0–100)', title='Identity, detection and association')
+    axes[0].set(xticks=x, xticklabels=labels, ylabel='分数（0–100）', title='身份、检测与关联')
     axes[0].legend(loc='upper center', fontsize=8)
     axes[0].set_ylim(0, 42)
-    axes[1].set(xticks=range(3), xticklabels=('A', 'B', 'C'), title='ID switches')
-    axes[2].set(xticks=[0, 1], xticklabels=['False positives', 'False negatives'], title='CLEAR counts')
+    axes[1].set(xticks=range(3), xticklabels=('A', 'B', 'C'), title='身份切换次数')
+    axes[2].set(xticks=[0, 1], xticklabels=['误检', '漏检'], title='CLEAR 计数')
     for axis in axes:
         axis.set_axisbelow(True)
         axis.grid(axis='y', alpha=.18)
-    fig.suptitle('MOT17 · five fixed sequences · identical candidate boxes')
-    fig.savefig(destination, metadata={'Date': None})
+    fig.suptitle('MOT17 · 五段固定序列 · 共用候选框')
+    save_chart(fig, destination)
     plt.close(fig)
 
 
@@ -82,18 +81,19 @@ def panel(row, policy, ids, viewport, panel_width, panel_height, x):
         item = entries[key]
         if item:
             iou = '—' if item['association_iou'] is None else f'{item["association_iou"]:.2f}'
-            label = f'GT {gt_id} · ID {item["track_id"]} · s={item["score"]:.2f} · IoU {iou} · {item["stage"]}'
+            stage = {"single":"单轮","low":"低分","high":"高分","birth":"建轨"}[item["stage"]]
+            label = f'GT {gt_id} · ID {item["track_id"]} · s={item["score"]:.2f} · IoU {iou} · {stage}'
         elif key in row['low_candidates']:
-            label = f'GT {gt_id} · no linked ID · candidate s={row["low_candidates"][key]["score"]:.2f}'
+            label = f'GT {gt_id} · 未关联 · 候选分数={row["low_candidates"][key]["score"]:.2f}'
         else:
-            label = f'GT {gt_id} · no linked ID'
+            label = f'GT {gt_id} · 未关联'
         pieces.append(text_svg(x + 7, 113 + panel_height + 20 + index * 17, label, 11.5))
     return ''.join(pieces)
 
 
 def demo(evidence, destination, floor):
-    clips = [('Continuity through a score drop', evidence['continued_through_low_score']),
-             ('A low box links to the wrong person', evidence['low_score_cross_person_link'])]
+    clips = [('分数下降后保持身份', evidence['continued_through_low_score']),
+             ('低分框错接其他行人', evidence['low_score_cross_person_link'])]
     if any(case is None for _, case in clips):
         raise ValueError('Both measured cases are needed for the comparison')
     clip_seconds = 7
@@ -106,14 +106,14 @@ def demo(evidence, destination, floor):
         keyframes.append(f'.clip{i} {{ animation: clip{i} {duration}s steps(1,end) infinite; }} '
                          f'@keyframes clip{i} {{ 0% {{ opacity:1; }} {end:.9f}%,100% {{ opacity:0; }} }}')
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
-             'font-family="system-ui,sans-serif"><title>When low-score boxes help and hurt</title>'
-             '<desc>Three tracker policies applied to the same measured MOT17 cases. '
-             'Amber dashed boxes have low scores. Dotted gray boxes are annotations. No video pixels are used.</desc>',
+             'font-family="system-ui,sans-serif"><title>低分框何时有用，何时会错接？</title>'
+             '<desc>同一 MOT17 实测案例的三种关联策略。'
+             '橙色虚线为低分框，灰色点线为标注。不含视频画面。</desc>',
              '<style>' + ' '.join(keyframes) +
              ' @media (prefers-reduced-motion: reduce) { .frame { animation: none; } }</style>',
              f'<rect width="{width}" height="{height}" fill="#f1f5f7"/>',
-             text_svg(14, 28, 'When low-score boxes help and hurt', 22, weight='750'),
-             text_svg(14, 51, f'High ≥ 0.32 · low [{floor:.2f}, 0.32) · orange dashes: low score · gray dots: annotation',
+             text_svg(14, 28, '低分框何时有用，何时会错接？', 22, weight='750'),
+             text_svg(14, 51, f'高分 ≥ 0.32 · 低分 [{floor:.2f}, 0.32) · 橙色虚线为低分框 · 灰色点线为标注',
                       13, '#4a5e6b')]
     for column, label in enumerate(LABELS):
         x = 14 + column * 360
@@ -125,15 +125,15 @@ def demo(evidence, destination, floor):
         clip = case['frames']
         for index, row in enumerate(clip):
             delay = scene * clip_seconds + index * clip_seconds / len(clip)
-            marker = ' · event frame' if row['frame'] == case['anchor_frame'] else ''
+            marker = ' · 事件帧' if row['frame'] == case['anchor_frame'] else ''
             parts.extend([f'<g class="frame clip{scene}" opacity="{int(scene == index == 0)}" '
                           f'style="animation-delay:{delay:.9f}s">',
-                          text_svg(14, 76, f'{title} · {case["sequence"]} · frame {row["frame"]}{marker}',
+                          text_svg(14, 76, f'{title} · {case["sequence"]} · 帧 {row["frame"]}{marker}',
                                    13, weight='700')])
             parts.extend(panel(row, policy, case['annotation_ids'], viewport,
                                panel_width, panel_height, 14 + col * 360) for col, policy in enumerate(POLICIES))
             parts.append('</g>')
-    parts.extend([text_svg(14, 371, 'Source: MOTChallenge. Measured geometry, cropped and slowed for viewing.', 11),
+    parts.extend([text_svg(14, 371, '来源为 MOTChallenge，按实测几何位置裁切并慢放。', 11),
                   '</svg>'])
     destination.write_text('\n'.join(parts) + '\n', encoding='utf-8', newline='\n')
 

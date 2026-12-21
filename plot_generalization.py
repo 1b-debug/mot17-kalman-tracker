@@ -1,11 +1,10 @@
-"""Plot per-sequence tracking scores with the range across dropout seeds."""
+"""绘制各序列漏检扰动下的指标。"""
 
 from argparse import ArgumentParser
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use('Agg')
+from score_svg import save_chart
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -22,8 +21,8 @@ def main():
         axes[0, col].set_title(sequence.removesuffix('-FRCNN'))
         for row, metric in enumerate(('IDF1', 'IDSW')):
             axis = axes[row, col]
-            for label, variant, color in (('Last observed box', 'last_box', '#3c6785'),
-                                          ('Kalman prediction', 'kalman', '#a04536')):
+            for label, variant, color in (('最后观测框', 'last_box', '#3c6785'),
+                                          ('卡尔曼预测', 'kalman', '#a04536')):
                 samples = [np.asarray([trial['scores'][variant][sequence][metric] for trial in report['trials']
                                        if trial['dropout'] == level]) * (100 if metric == 'IDF1' else 1)
                            for level in levels]
@@ -32,12 +31,12 @@ def main():
                 axis.fill_between(x, [values.min() for values in samples], [values.max() for values in samples],
                                   color=color, alpha=0.17)
             axis.grid(alpha=0.2)
-            axis.set_ylabel('IDF1 points' if metric == 'IDF1' else 'ID switches')
+            axis.set_ylabel('IDF1 分数' if metric == 'IDF1' else '身份切换次数')
             axis.set_xticks(np.asarray(levels) * 100)
             if row == 1:
-                axis.set_xlabel('Detection dropout probability (%)')
+                axis.set_xlabel('随机删除检测的概率（%）')
     axes[0, 0].legend(fontsize=8)
-    fig.savefig(args.results / 'dropout.svg', metadata={'Date': None})
+    save_chart(fig, args.results / 'dropout.svg')
     plt.close(fig)
 
 

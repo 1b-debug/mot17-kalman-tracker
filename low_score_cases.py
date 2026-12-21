@@ -1,4 +1,4 @@
-"""Find and record low-score continuity and cross-person associations on fixed MOT17 videos."""
+"""在固定 MOT17 视频中查找并记录低分续接和跨人误关联。"""
 
 from argparse import ArgumentParser
 from bisect import bisect_left
